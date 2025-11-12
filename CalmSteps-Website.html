@@ -608,21 +608,40 @@
                 </nav>
 
                 <div className="sidebar">
-                    <div className={`sidebar-icon ${currentPage === 'home' ? 'active' : ''}`} onClick={() => setCurrentPage('home')} title="Home">🏠</div>
-                    <div className={`sidebar-icon ${currentPage === 'resume' ? 'active' : ''}`} onClick={() => setCurrentPage('resume')} title="Resume">📄</div>
-                    <div className={`sidebar-icon ${currentPage === 'jobs' ? 'active' : ''}`} onClick={() => setCurrentPage('jobs')} title="My Jobs">💼</div>
-                    <div className={`sidebar-icon ${currentPage === 'interview' ? 'active' : ''}`} onClick={() => setCurrentPage('interview')} title="Interview">🎤</div>
-                    <div className={`sidebar-icon ${currentPage === 'progress' ? 'active' : ''}`} onClick={() => setCurrentPage('progress')} title="Progress">🕐</div>
-                    <div className={`sidebar-icon ${currentPage === 'profile' ? 'active' : ''}`} onClick={() => setCurrentPage('profile')} title="Profile">👤</div>
+                    <div className={`sidebar-icon ${currentPage === 'home' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('home')} title="Home">🏠
+                    </div>
+                    <div className={`sidebar-icon ${currentPage === 'resume' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('resume')} title="Resume">📄
+                    </div>
+                    <div className={`sidebar-icon ${currentPage === 'jobs' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('jobs')} title="My Jobs">💼
+                    </div>
+                    <div className={`sidebar-icon ${currentPage === 'interview' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('interview')} title="Interview">🎤
+                    </div>
+                    <div className={`sidebar-icon ${currentPage === 'progress' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('progress')} title="Progress">🕐
+                    </div>
+                    <div className={`sidebar-icon ${currentPage === 'games' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('games')}
+                         title="Relaxing Games">🎮
+                    </div>
+
+                    <div className={`sidebar-icon ${currentPage === 'profile' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('profile')} title="Profile">👤
+                    </div>
+
                 </div>
 
                 <div className="main-content">
-                    {currentPage === 'home' && <HomePage onNavigate={setCurrentPage} userData={userData} />}
-                    {currentPage === 'resume' && <ResumePage />}
+                    {currentPage === 'home' && <HomePage onNavigate={setCurrentPage} userData={userData}/>}
+                    {currentPage === 'resume' && <ResumePage/>}
                     {currentPage === 'interview' && <InterviewPage />}
                     {currentPage === 'profile' && <ProfilePage userData={userData} setUserData={setUserData} />}
                     {currentPage === 'jobs' && <JobsPage />}
                     {currentPage === 'progress' && <ProgressPage />}
+                    {currentPage === 'games' && <GamesPage />}
                 </div>
             </>
         );
@@ -1176,8 +1195,414 @@
             </div>
         );
     }
+    function GamesPage() {
+        const cardStyle = { textAlign: 'center' };
 
-    ReactDOM.render(<App />, document.getElementById('root'));
+        return (
+            <div className="container">
+                <div className="card text-center">
+                    <h2 className="mb-20">🎮 Relax & Recharge</h2>
+                    <p style={{ color: '#6B7280', marginBottom: 20 }}>
+                        Take a few minutes to unwind with these simple, calming games.
+                    </p>
+
+                    <div className="grid grid-2">
+                        <div className="card" style={cardStyle}>
+                            <h3 className="mb-10">🌬️ Breathing Exercise (4–4–6)</h3>
+                            <BreathingGame/>
+                        </div>
+
+                        <div className="card" style={cardStyle}>
+                            <h3 className="mb-10">🫧 Bubble Pop</h3>
+                            <BubblePop/>
+                        </div>
+
+                        <div className="card" style={cardStyle}>
+                            <h3 className="mb-10">🏖️ Zen Doodle</h3>
+                            <ZenDoodle/>
+                        </div>
+                        <div className="card" style={cardStyle}>
+                            <h3 className="mb-10">🪷Lotus Pond</h3>
+                            <h5> Click to get satisfied</h5>
+                            <LotusPond/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    /** 🌬️ Breathing: 4s inhale, 4s hold, 6s exhale (adjustable) **/
+    function BreathingGame() {
+        const canvasRef = React.useRef(null);
+
+        // timings in seconds (tweak here to slow/fast)
+        const INHALE = 4, HOLD = 4, EXHALE = 6;
+        const TOTAL = INHALE + HOLD + EXHALE;
+
+        React.useEffect(() => {
+            const canvas = canvasRef.current;
+            const ctx = canvas.getContext('2d');
+            let raf, start = performance.now();
+
+            function phaseText(t) {
+                if (t < INHALE) return 'Breathe in…';
+                if (t < INHALE + HOLD) return 'Hold…';
+                return 'Breathe out…';
+            }
+
+            function radiusAt(t) {
+                // Smooth ease for inhale/exhale; base radius 50→110
+                const rMin = 50, rMax = 110;
+                if (t < INHALE) {
+                    const p = t / INHALE;
+                    return rMin + (rMax - rMin) * (1 - Math.cos(Math.PI * p)) / 2; // ease-in
+                } else if (t < INHALE + HOLD) {
+                    return rMax;
+                } else {
+                    const p = (t - INHALE - HOLD) / EXHALE;
+                    return rMax - (rMax - rMin) * (1 - Math.cos(Math.PI * p)) / 2; // ease-out
+                }
+            }
+
+            function loop(now) {
+                const elapsed = ((now - start) / 1000) % TOTAL;
+                const radius = radiusAt(elapsed);
+                const text = phaseText(elapsed);
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // background glow
+                const g = ctx.createRadialGradient(150, 150, 10, 150, 150, 140);
+                g.addColorStop(0, '#E9D5FF');
+                g.addColorStop(1, '#ffffff');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // circle
+                ctx.beginPath();
+                ctx.arc(150, 150, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#A78BFA';
+                ctx.shadowColor = '#7C3AED';
+                ctx.shadowBlur = 20;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // text
+                ctx.font = '16px system-ui, sans-serif';
+                ctx.fillStyle = '#374151';
+                ctx.textAlign = 'center';
+                ctx.fillText(text, 150, 285);
+
+                raf = requestAnimationFrame(loop);
+            }
+            raf = requestAnimationFrame(loop);
+            return () => cancelAnimationFrame(raf);
+        }, []);
+
+        return <canvas ref={canvasRef} width="300" height="300" style={{ borderRadius: 12, width: '300px', height: '300px' }} />;
+    }
+
+    /** 🫧 Bubble Pop: click bubbles for soft pops **/
+    function BubblePop() {
+        const canvasRef = React.useRef(null);
+        const scoreRef = React.useRef(0);
+        const [score, setScore] = React.useState(0);
+
+        React.useEffect(() => {
+            const canvas = canvasRef.current;
+            const ctx = canvas.getContext('2d');
+            let raf;
+            const W = canvas.width, H = canvas.height;
+
+            // create bubbles
+            const bubbles = Array.from({ length: 12 }).map(() => makeBubble(W, H));
+
+            function makeBubble(W, H) {
+                return {
+                    x: Math.random() * W,
+                    y: H + Math.random() * 100,
+                    r: 10 + Math.random() * 18,
+                    vy: 0.3 + Math.random() * 0.7,
+                    alpha: 0.7 + Math.random() * 0.3
+                };
+            }
+
+            function resetBubble(b) {
+                b.x = Math.random() * W;
+                b.y = H + 20 + Math.random() * 80;
+                b.r = 10 + Math.random() * 18;
+                b.vy = 0.3 + Math.random() * 0.7;
+                b.alpha = 0.7 + Math.random() * 0.3;
+            }
+
+            function draw() {
+                // soft background
+                const g = ctx.createLinearGradient(0, 0, 0, H);
+                g.addColorStop(0, '#E0F2FE');
+                g.addColorStop(1, '#F0FDFA');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, W, H);
+
+                bubbles.forEach((b) => {
+                    b.y -= b.vy;
+                    if (b.y + b.r < -10) resetBubble(b);
+
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(124,58,237,${b.alpha})`;
+                    ctx.fill();
+                    // highlight
+                    ctx.beginPath();
+                    ctx.arc(b.x - b.r / 3, b.y - b.r / 3, b.r / 4, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                    ctx.fill();
+                });
+
+                raf = requestAnimationFrame(draw);
+            }
+
+            function onClick(e) {
+                const rect = canvas.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                bubbles.forEach((b) => {
+                    const dx = mx - b.x, dy = my - b.y;
+                    if (dx * dx + dy * dy <= b.r * b.r) {
+                        // pop effect
+                        scoreRef.current += 1;
+                        setScore(scoreRef.current);
+                        // tiny burst
+                        for (let i = 0; i < 6; i++) {
+                            ctx.beginPath();
+                            ctx.arc(b.x + (Math.random() - 0.5) * b.r, b.y + (Math.random() - 0.5) * b.r, 2 + Math.random() * 2, 0, Math.PI * 2);
+                            ctx.fillStyle = 'rgba(167,139,250,0.8)';
+                            ctx.fill();
+                        }
+                        resetBubble(b);
+                    }
+                });
+            }
+
+            canvas.addEventListener('click', onClick);
+            draw();
+            return () => {
+                cancelAnimationFrame(raf);
+                canvas.removeEventListener('click', onClick);
+            };
+        }, []);
+
+        return (
+            <div>
+                <div style={{ marginBottom: 8, color: '#6B7280' }}>Score: <b>{score}</b></div>
+                <canvas ref={canvasRef} width="320" height="360" style={{ borderRadius: 12, width: '320px', height: '360px', background: '#fff' }} />
+            </div>
+        );
+    }
+    function LotusPond() {
+        const canvasRef = React.useRef(null);
+        const ripples = React.useRef([]);
+        const flowers = React.useRef([]);
+
+        React.useEffect(() => {
+            const c = canvasRef.current, ctx = c.getContext('2d');
+            const W = c.width, H = c.height;
+
+            // create lotus flowers
+            flowers.current = Array.from({ length: 6 }).map(() => ({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: 12 + Math.random() * 10,
+                sway: Math.random() * 2 * Math.PI,
+                color: `hsl(${Math.random() * 30 + 320}, 70%, 80%)`,
+            }));
+
+            function draw() {
+                ctx.fillStyle = '#93C5FD';
+                ctx.fillRect(0, 0, W, H);
+
+                // ripples
+                ripples.current.forEach((r) => {
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, r.r, 0, 2 * Math.PI);
+                    ctx.strokeStyle = `rgba(255,255,255,${r.alpha})`;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    r.r += 0.8;
+                    r.alpha -= 0.01;
+                });
+                ripples.current = ripples.current.filter((r) => r.alpha > 0);
+
+                // lotus flowers
+                flowers.current.forEach((f) => {
+                    f.x += Math.sin(f.sway) * 0.2;
+                    f.y += Math.cos(f.sway) * 0.15;
+                    f.sway += 0.01;
+                    if (f.x < -20) f.x = W + 20;
+                    if (f.x > W + 20) f.x = -20;
+                    if (f.y < -20) f.y = H + 20;
+                    if (f.y > H + 20) f.y = -20;
+
+                    // ripple interaction: grow briefly if near ripple
+                    ripples.current.forEach((r) => {
+                        const dx = f.x - r.x, dy = f.y - r.y;
+                        if (Math.sqrt(dx * dx + dy * dy) < r.r + 10) {
+                            f.r += 0.15; // subtle pulse
+                        } else if (f.r > 12) {
+                            f.r -= 0.05;
+                        }
+                    });
+
+                    // draw flower
+                    ctx.save();
+                    ctx.translate(f.x, f.y);
+                    for (let i = 0; i < 6; i++) {
+                        ctx.rotate(Math.PI / 3);
+                        ctx.beginPath();
+                        ctx.ellipse(0, f.r / 2, f.r, f.r / 2, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = f.color;
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r / 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#FFE4E6'; // center
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(draw);
+            }
+
+            function addRipple(e) {
+                const rect = c.getBoundingClientRect();
+                ripples.current.push({
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top,
+                    r: 8,
+                    alpha: 0.8,
+                });
+            }
+
+            c.addEventListener('click', addRipple);
+            draw();
+            return () => c.removeEventListener('click', addRipple);
+        }, []);
+
+        return (
+            <canvas
+                ref={canvasRef}
+                width="320"
+                height="360"
+                style={{
+                    borderRadius: 12,
+                    width: '320px',
+                    height: '360px',
+                    background: '#93C5FD',
+                    boxShadow: '0 0 10px rgba(0,0,0,0.1)',
+                }}
+            />
+        );
+    }
+
+    /** 🏖️ Zen Doodle: smooth drawing on “sand” **/
+    function ZenDoodle() {
+        const canvasRef = React.useRef(null);
+        const drawingRef = React.useRef(false);
+        const lastRef = React.useRef({ x: 0, y: 0 });
+
+        React.useEffect(() => {
+            const c = canvasRef.current;
+            const ctx = c.getContext('2d');
+            const W = c.width, H = c.height;
+
+            // sand background
+            const grad = ctx.createLinearGradient(0, 0, 0, H);
+            grad.addColorStop(0, '#FFF7ED'); // sand light
+            grad.addColorStop(1, '#FDE68A'); // sand darker
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // subtle noise dots
+            for (let i = 0; i < 700; i++) {
+                ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.03})`;
+                ctx.fillRect(Math.random() * W, Math.random() * H, 1, 1);
+            }
+
+            function pointer(e) {
+                const rect = c.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                return { x, y };
+            }
+
+            function start(e) {
+                drawingRef.current = true;
+                lastRef.current = pointer(e);
+            }
+
+            function move(e) {
+                if (!drawingRef.current) return;
+                const p = pointer(e);
+                ctx.strokeStyle = 'rgba(55,65,81,0.3)';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(lastRef.current.x, lastRef.current.y);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+                lastRef.current = p;
+                e.preventDefault();
+            }
+
+            function end() { drawingRef.current = false; }
+
+            c.addEventListener('mousedown', start);
+            c.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+            c.addEventListener('touchstart', start, { passive: false });
+            c.addEventListener('touchmove', move, { passive: false });
+            window.addEventListener('touchend', end);
+
+            return () => {
+                c.removeEventListener('mousedown', start);
+                c.removeEventListener('mousemove', move);
+                window.removeEventListener('mouseup', end);
+                c.removeEventListener('touchstart', start);
+                c.removeEventListener('touchmove', move);
+                window.removeEventListener('touchend', end);
+            };
+        }, []);
+
+        return (
+            <div>
+                <div style={{ marginBottom: 8, color: '#6B7280' }}>Draw slowly to relax ✨</div>
+                <canvas ref={canvasRef} width="320" height="360" style={{ borderRadius: 12, width: '320px', height: '360px', touchAction: 'none', background: '#fff' }} />
+                <button
+                    className="btn btn-secondary mt-20"
+                    onClick={() => {
+                        const c = canvasRef.current, ctx = c.getContext('2d');
+                        // clear to fresh sand
+                        const W = c.width, H = c.height;
+                        const grad = ctx.createLinearGradient(0, 0, 0, H);
+                        grad.addColorStop(0, '#FFF7ED');
+                        grad.addColorStop(1, '#FDE68A');
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(0, 0, W, H);
+                        for (let i = 0; i < 700; i++) {
+                            ctx.fillStyle = `rgba(0,0,0,${Math.random() * 0.03})`;
+                            ctx.fillRect(Math.random() * W, Math.random() * H, 1, 1);
+                        }
+                    }}
+                >
+                    Reset Sand
+                </button>
+            </div>
+        );
+    }
+
+
+ReactDOM.render(<App />, document.getElementById('root'));
 </script>
 </body>
 </html>
