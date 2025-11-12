@@ -67,13 +67,105 @@ def analyze_with_smart_rules(resume_text, job_description):
 
     # Define job categories and their keywords
     job_categories = {
-        'software': ['software', 'developer', 'programming', 'coding', 'engineer', 'python', 'java', 'javascript', 'react', 'node', 'api', 'git', 'agile'],
-        'data': ['data', 'analyst', 'analytics', 'sql', 'python', 'statistics', 'machine learning', 'tableau', 'visualization', 'pandas', 'numpy'],
-        'medical': ['doctor', 'physician', 'nurse', 'medical', 'patient', 'clinical', 'healthcare', 'hospital', 'diagnosis', 'treatment', 'surgery'],
-        'plumber': ['plumber', 'plumbing', 'pipe', 'drain', 'fixture', 'water', 'sewer', 'leak', 'repair', 'installation'],
-        'ai': ['ai', 'artificial intelligence', 'machine learning', 'deep learning', 'neural network', 'tensorflow', 'pytorch', 'nlp', 'computer vision'],
-        'marketing': ['marketing', 'seo', 'social media', 'content', 'campaign', 'brand', 'advertising', 'digital marketing'],
-        'design': ['design', 'ui', 'ux', 'figma', 'sketch', 'adobe', 'wireframe', 'prototype', 'visual'],
+        'software': [
+            'software', 'developer', 'programming', 'coding', 'engineer', 'python',
+            'java', 'javascript', 'react', 'node', 'api', 'git', 'agile', 'devops', 'frontend', 'backend', 'fullstack'
+        ],
+        'data': [
+            'data', 'analyst', 'analytics', 'sql', 'python', 'statistics', 'machine learning',
+            'tableau', 'visualization', 'pandas', 'numpy', 'powerbi', 'excel', 'etl', 'big data'
+        ],
+        'ai': [
+            'ai', 'artificial intelligence', 'machine learning', 'deep learning', 'neural network',
+            'tensorflow', 'pytorch', 'nlp', 'computer vision', 'llm', 'reinforcement learning', 'generative'
+        ],
+        'cybersecurity': [
+            'cybersecurity', 'network security', 'penetration', 'firewall', 'encryption', 'ethical hacking',
+            'threat analysis', 'vulnerability', 'security', 'SOC', 'malware', 'incident response'
+        ],
+        'cloud': [
+            'cloud', 'aws', 'azure', 'gcp', 'kubernetes', 'docker', 'terraform', 'devops', 'ci/cd',
+            'microservices', 'infrastructure', 'cloud engineer', 'serverless'
+        ],
+        'marketing': [
+            'marketing', 'seo', 'social media', 'content', 'campaign', 'brand', 'advertising',
+            'digital marketing', 'ppc', 'google ads', 'email', 'copywriting', 'market research'
+        ],
+        'finance': [
+            'finance', 'accounting', 'bookkeeping', 'investment', 'banking', 'financial analysis',
+            'audit', 'tax', 'budget', 'forecast', 'ledger', 'quickbooks', 'cpa'
+        ],
+        'design': [
+            'design', 'ui', 'ux', 'figma', 'sketch', 'adobe', 'illustrator', 'photoshop', 'wireframe',
+            'prototype', 'visual', 'graphic', 'animation', 'branding'
+        ],
+        'medical': [
+            'doctor', 'physician', 'nurse', 'medical', 'patient', 'clinical', 'healthcare', 'hospital',
+            'diagnosis', 'treatment', 'surgery', 'pharmacy', 'nursing', 'caregiver', 'dentist'
+        ],
+        'education': [
+            'teacher', 'instructor', 'professor', 'education', 'training', 'curriculum', 'lesson',
+            'tutor', 'student', 'school', 'university', 'academic', 'teaching', 'pedagogy'
+        ],
+        'construction': [
+            'construction', 'builder', 'contractor', 'architecture', 'civil', 'site', 'blueprint',
+            'project management', 'autocad', 'surveying', 'infrastructure', 'structural'
+        ],
+        'plumber': [
+            'plumber', 'plumbing', 'pipe', 'drain', 'fixture', 'water', 'sewer', 'leak', 'repair', 'installation'
+        ],
+        'mechanical': [
+            'mechanical', 'cad', 'solidworks', 'manufacturing', 'engineering', 'maintenance',
+            'machine', 'automation', 'process', 'design', 'production', 'robotics'
+        ],
+        'civil_engineering': [
+            'civil', 'construction', 'bridge', 'highway', 'infrastructure', 'autocad',
+            'survey', 'structural', 'geotechnical', 'environmental', 'urban planning'
+        ],
+        'electrical': [
+            'electrical', 'circuits', 'power', 'electronics', 'pcb', 'signal', 'voltage',
+            'automation', 'control systems', 'embedded', 'sensor', 'microcontroller'
+        ],
+        'hr': [
+            'human resources', 'recruiter', 'recruiting', 'talent acquisition', 'onboarding',
+            'employee relations', 'training', 'hr', 'benefits', 'payroll', 'performance review'
+        ],
+        'sales': [
+            'sales', 'customer', 'crm', 'account management', 'lead generation', 'negotiation',
+            'closing', 'pipeline', 'b2b', 'b2c', 'salesforce', 'retail'
+        ],
+        'legal': [
+            'legal', 'lawyer', 'attorney', 'paralegal', 'litigation', 'contract', 'compliance',
+            'intellectual property', 'corporate law', 'case', 'court', 'regulation'
+        ],
+        'logistics': [
+            'logistics', 'supply chain', 'warehouse', 'inventory', 'procurement', 'shipping',
+            'freight', 'transportation', 'fleet', 'vendor management'
+        ],
+        'hospitality': [
+            'hospitality', 'hotel', 'restaurant', 'chef', 'cook', 'server', 'housekeeping',
+            'event', 'bartender', 'guest', 'catering', 'concierge'
+        ],
+        'customer_service': [
+            'customer', 'support', 'helpdesk', 'client', 'service', 'call center', 'ticket',
+            'troubleshoot', 'resolution', 'csr', 'relationship', 'communication'
+        ],
+        'project_management': [
+            'project', 'management', 'pmp', 'scrum', 'kanban', 'agile', 'milestone',
+            'planning', 'stakeholder', 'budget', 'timeline', 'risk management'
+        ],
+        'real_estate': [
+            'real estate', 'property', 'broker', 'agent', 'leasing', 'mortgage', 'valuation',
+            'tenant', 'commercial', 'residential', 'investment'
+        ],
+        'manufacturing': [
+            'manufacturing', 'production', 'factory', 'assembly', 'lean', 'six sigma', 'quality',
+            'inspection', 'machinery', 'safety', 'process improvement'
+        ],
+        'research': [
+            'research', 'scientist', 'experiment', 'lab', 'biology', 'chemistry', 'physics',
+            'data collection', 'hypothesis', 'paper', 'publication', 'analysis'
+        ],
     }
 
     # Detect resume category
