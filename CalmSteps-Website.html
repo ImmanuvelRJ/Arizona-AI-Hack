@@ -37,20 +37,20 @@
         }
 
         .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-        
+
         .navbar { background: var(--white); border-bottom: 1px solid #E5E7EB; padding: 15px 0; position: sticky; top: 0; z-index: 100; }
         .navbar-content { display: flex; justify-content: space-between; align-items: center; }
         .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; color: var(--primary-purple); }
         .nav-links { display: flex; gap: 30px; align-items: center; }
         .nav-link { display: flex; align-items: center; gap: 8px; color: var(--text-gray); text-decoration: none; font-size: 15px; padding: 8px 16px; border-radius: 8px; transition: all 0.2s; cursor: pointer; }
         .nav-link:hover, .nav-link.active { background: var(--lighter-purple); color: var(--primary-purple); }
-        
+
         .sidebar { position: fixed; left: 0; top: 70px; width: 80px; height: calc(100vh - 70px); background: var(--white); border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 20px; }
         .sidebar-icon { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: var(--text-gray); cursor: pointer; transition: all 0.2s; font-size: 24px; }
         .sidebar-icon:hover { background: var(--lighter-purple); color: var(--primary-purple); }
         .sidebar-icon.active { background: var(--primary-purple); color: var(--white); }
         .main-content { margin-left: 80px; padding: 30px; min-height: calc(100vh - 70px); }
-        
+
         .btn { padding: 12px 24px; border-radius: 10px; border: none; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
         .btn-primary { background: var(--primary-purple); color: var(--white); }
         .btn-primary:hover:not(:disabled) { background: #6D28D9; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3); }
@@ -59,55 +59,194 @@
         .btn-secondary:hover { background: var(--lighter-purple); }
         .btn-success { background: var(--success-green); color: var(--white); }
         .btn-success:hover { background: #059669; transform: translateY(-2px); }
-        
+
         .card { background: var(--white); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); margin-bottom: 20px; }
         .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
         .card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
         .card-title { font-size: 20px; font-weight: 600; color: var(--text-dark); }
         .card-description { color: var(--text-gray); line-height: 1.6; margin-bottom: 16px; }
-        
+
         .input-group { margin-bottom: 20px; }
         .input-label { display: block; color: var(--text-dark); font-weight: 500; margin-bottom: 8px; font-size: 14px; }
         .input-field { width: 100%; padding: 12px 16px; border: 2px solid #E5E7EB; border-radius: 10px; font-size: 15px; transition: all 0.2s; font-family: inherit; }
         .input-field:focus { outline: none; border-color: var(--primary-purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1); }
         .textarea-field { min-height: 120px; resize: vertical; }
-        
+
         .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 20px 0; }
         .checkbox-input { width: 20px; height: 20px; cursor: pointer; }
-        
+
         .progress-bar { width: 100%; height: 8px; background: #E5E7EB; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
         .progress-fill { height: 100%; background: var(--primary-purple); transition: width 0.3s ease; }
         .progress-text { text-align: center; color: var(--text-gray); font-size: 14px; }
-        
+
         .file-upload-area { border: 2px dashed #D1D5DB; border-radius: 12px; padding: 40px; text-align: center; cursor: pointer; transition: all 0.2s; display: block; }
         .file-upload-area:hover { border-color: var(--primary-purple); background: var(--lighter-purple); }
         .file-upload-icon { font-size: 48px; color: var(--primary-purple); margin-bottom: 12px; }
         .file-upload-text { color: var(--text-dark); font-weight: 500; margin-bottom: 8px; }
         .file-upload-hint { color: var(--text-gray); font-size: 14px; }
-        
+
         .tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 500; margin: 4px; }
         .tag-purple { background: var(--lighter-purple); color: var(--primary-purple); }
         .tag-close { cursor: pointer; font-weight: bold; margin-left: 4px; }
-        
+
         .ai-character { width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-purple) 0%, #A78BFA 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; margin: 0 auto 20px; box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3); }
-        
+
         .loading-container { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; }
         .loading-spinner { width: 80px; height: 80px; border: 4px solid var(--lighter-purple); border-top-color: var(--primary-purple); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .loading-text { font-size: 18px; font-weight: 500; color: var(--text-dark); margin-bottom: 8px; }
         .loading-subtext { color: var(--text-gray); font-size: 14px; }
-        
+
+        /* Resume Analysis Animations */
+        .scanning-animation {
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            animation: scan 2s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; top: 0; }
+            25% { left: 100%; top: 25%; }
+            50% { left: -100%; top: 50%; }
+            75% { left: 100%; top: 75%; }
+            100% { left: -100%; top: 100%; }
+        }
+
+        .ai-brain {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .neural-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 0 20px rgba(255,255,255,1); }
+        }
+
+        .analysis-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .analysis-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .step-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .step-spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+
         .grid { display: grid; gap: 24px; }
         .grid-2 { grid-template-columns: repeat(2, 1fr); }
         .grid-3 { grid-template-columns: repeat(3, 1fr); }
-        
+
         .text-center { text-align: center; }
         .mb-20 { margin-bottom: 20px; }
         .mb-30 { margin-bottom: 30px; }
         .mt-20 { margin-top: 20px; }
         .mt-30 { margin-top: 30px; }
         .flex-between { display: flex; justify-content: space-between; align-items: center; }
-        
+
         @media (max-width: 768px) {
             .sidebar { display: none; }
             .main-content { margin-left: 0; }
@@ -118,629 +257,927 @@
     </style>
 </head>
 <body>
-    <div id="root"></div>
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        
-        const Icons = {
-            home: '🏠',
-            document: '📄',
-            briefcase: '💼',
-            microphone: '🎤',
-            clock: '🕐',
-            user: '👤',
-            check: '✓',
-            warning: '⚠',
-            error: '✕',
-            upload: '⬆',
-            download: '⬇',
-            sparkles: '✨',
-            robot: '🤖',
-            smile: '😊',
-            target: '🎯',
-            footprints: '👣'
+<div id="root"></div>
+<script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const Icons = {
+        home: '🏠',
+        document: '📄',
+        briefcase: '💼',
+        microphone: '🎤',
+        clock: '🕐',
+        user: '👤',
+        check: '✓',
+        warning: '⚠',
+        error: '✕',
+        upload: '⬆',
+        download: '⬇',
+        sparkles: '✨',
+        robot: '🤖',
+        smile: '😊',
+        target: '🎯',
+        footprints: '👣'
+    };
+
+    function App() {
+        const [page, setPage] = useState('login');
+        const [userData, setUserData] = useState({
+            name: '',
+            email: '',
+            roles: [],
+            resume: null
+        });
+
+        const handleLogin = (email) => {
+            // Extract first name from email (before @ symbol)
+            const firstName = email.split('@')[0].split('.')[0];
+            const capitalizedName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
+            setUserData({ ...userData, email, name: capitalizedName });
+            setPage('onboarding');
         };
-        
-        function App() {
-            const [page, setPage] = useState('login');
-            const [userData, setUserData] = useState({ 
-                name: '',
-                email: '',
-                roles: [],
-                resume: null 
-            });
-            
-            const handleLogin = (email) => {
-                // Extract first name from email (before @ symbol)
-                const firstName = email.split('@')[0].split('.')[0];
-                const capitalizedName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
-                setUserData({ ...userData, email, name: capitalizedName });
-                setPage('onboarding');
-            };
-            
-            const handleOnboardingComplete = (onboardingData) => {
-                setUserData({ ...userData, ...onboardingData });
-                setPage('main');
-            };
-            
-            if (page === 'login') {
-                return <LoginPage onLogin={handleLogin} />;
-            }
-            
-            if (page === 'onboarding') {
-                return <OnboardingQuestions onComplete={handleOnboardingComplete} userData={userData} />;
-            }
-            
-            return <MainApp userData={userData} setUserData={setUserData} />;
+
+        const handleOnboardingComplete = (onboardingData) => {
+            setUserData({ ...userData, ...onboardingData });
+            setPage('main');
+        };
+
+        if (page === 'login') {
+            return <LoginPage onLogin={handleLogin} />;
         }
-        
-        function LoginPage({ onLogin }) {
-            const [email, setEmail] = useState('');
-            const [password, setPassword] = useState('');
-            const [agreedToTerms, setAgreedToTerms] = useState(false);
-            const [showPassword, setShowPassword] = useState(false);
-            const [currentFeature, setCurrentFeature] = useState(0);
-            
-            const features = [
-                { title: "Resume Optimization", description: "Get personalized resume feedback" },
-                { title: "Interview Practice", description: "Practice with AI-powered simulations" },
-                { title: "Job Matching", description: "Find jobs that match your skills" },
-                { title: "Career Support", description: "Ongoing support from EDITH" }
-            ];
-            
-            useEffect(() => {
-                const interval = setInterval(() => {
-                    setCurrentFeature((prev) => (prev + 1) % features.length);
-                }, 3000);
-                return () => clearInterval(interval);
-            }, []);
-            
-            const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-            const isValidPassword = (password) => password.length >= 8 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /[0-9]/.test(password);
-            const canSubmit = isValidEmail(email) && isValidPassword(password) && agreedToTerms;
-            
-            return (
-                <div className="login-container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '100vh' }}>
-                    <div className="login-left" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #9333EA 100%)', padding: '60px', display: 'flex', flexDirection: 'column', justifyContent: 'center', color: 'white' }}>
-                        <div style={{ marginBottom: '60px' }}>
-                            <div className="logo" style={{ color: 'white', fontSize: '32px' }}>
-                                <div style={{ width: '50px', height: '50px', background: 'white', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px' }}>👣</div>
-                                <span>Calm Steps</span>
-                            </div>
-                        </div>
-                        <h1 style={{ fontSize: '42px', marginBottom: '24px', fontWeight: '700' }}>Meet EDITH, Your AI Career Coach</h1>
-                        <div style={{ background: 'rgba(255, 255, 255, 0.15)', borderRadius: '20px', padding: '40px', minHeight: '200px' }}>
-                            <h3 style={{ fontSize: '24px', marginBottom: '12px' }}>{features[currentFeature].title}</h3>
-                            <p style={{ fontSize: '16px', opacity: 0.9 }}>{features[currentFeature].description}</p>
-                        </div>
-                        <div style={{ display: 'flex', gap: '8px', marginTop: '20px', justifyContent: 'center' }}>
-                            {features.map((_, index) => (
-                                <div key={index} style={{ width: currentFeature === index ? '32px' : '8px', height: '8px', background: 'rgba(255, 255, 255, 0.5)', borderRadius: '4px', transition: 'all 0.3s' }} />
-                            ))}
-                        </div>
-                        <p style={{ marginTop: '40px', fontSize: '18px', opacity: 0.9 }}>Make a Change that everyone gets surprised</p>
-                    </div>
-                    
-                    <div style={{ padding: '60px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: 'white' }}>
-                        <div style={{ maxWidth: '400px', margin: '0 auto', width: '100%' }}>
-                            <h2 style={{ fontSize: '32px', marginBottom: '12px', color: '#1F2937' }}>Welcome Back!</h2>
-                            <p style={{ color: '#6B7280', marginBottom: '40px', fontSize: '16px' }}>Log in to continue your journey</p>
-                            
-                            <button className="btn btn-secondary" style={{ width: '100%', marginBottom: '24px', justifyContent: 'center', padding: '14px' }}>
-                                <span style={{ fontSize: '20px' }}>G</span> Log in with Google
-                            </button>
-                            
-                            <div style={{ textAlign: 'center', margin: '24px 0', color: '#6B7280' }}>or log in with email</div>
-                            
-                            <div className="input-group">
-                                <label className="input-label">Email</label>
-                                <input 
-                                    type="email" 
-                                    className="input-field" 
-                                    placeholder="your.email@example.com" 
-                                    value={email} 
-                                    onChange={(e) => setEmail(e.target.value)} 
-                                />
-                                {email && !isValidEmail(email) && (
-                                    <div style={{ color: '#EF4444', fontSize: '13px', marginTop: '4px' }}>
-                                        Please enter a valid email address
-                                    </div>
-                                )}
-                            </div>
-                            
-                            <div className="input-group">
-                                <label className="input-label">Password</label>
-                                <div style={{ position: 'relative' }}>
-                                    <input 
-                                        type={showPassword ? "text" : "password"} 
-                                        className="input-field" 
-                                        placeholder="Enter your password" 
-                                        value={password} 
-                                        onChange={(e) => setPassword(e.target.value)} 
-                                    />
-                                    <button 
-                                        onClick={() => setShowPassword(!showPassword)} 
-                                        style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px' }}
-                                    >
-                                        {showPassword ? '👁' : '👁‍🗨'}
-                                    </button>
-                                </div>
-                                {password && !isValidPassword(password) && (
-                                    <div style={{ color: '#EF4444', fontSize: '13px', marginTop: '4px' }}>
-                                        Password must be at least 8 characters with uppercase, lowercase, and numbers
-                                    </div>
-                                )}
-                            </div>
-                            
-                            <div style={{ textAlign: 'right', marginBottom: '20px' }}>
-                                <a href="#" style={{ color: '#7C3AED', textDecoration: 'none', fontSize: '14px' }}>Forgot password?</a>
-                            </div>
-                            
-                            <div className="checkbox-group">
-                                <input 
-                                    type="checkbox" 
-                                    id="terms" 
-                                    className="checkbox-input" 
-                                    checked={agreedToTerms} 
-                                    onChange={(e) => setAgreedToTerms(e.target.checked)} 
-                                />
-                                <label htmlFor="terms" style={{ color: '#6B7280', fontSize: '14px' }}>
-                                    I agree to the <a href="#" style={{ color: '#7C3AED' }}>Terms and Conditions</a>
-                                </label>
-                            </div>
-                            
-                            <button 
-                                className="btn btn-primary" 
-                                style={{ width: '100%', justifyContent: 'center', padding: '14px' }} 
-                                onClick={() => onLogin(email)} 
-                                disabled={!canSubmit}
-                            >
-                                Log In
-                            </button>
-                            
-                            <div style={{ textAlign: 'center', marginTop: '24px', color: '#6B7280' }}>
-                                Don't have an account? <a href="#" style={{ color: '#7C3AED', fontWeight: '500' }}>Start Free Trial</a>
-                            </div>
+
+        if (page === 'onboarding') {
+            return <OnboardingQuestions onComplete={handleOnboardingComplete} userData={userData} />;
+        }
+
+        return <MainApp userData={userData} setUserData={setUserData} />;
+    }
+
+    function LoginPage({ onLogin }) {
+        const [email, setEmail] = useState('');
+        const [password, setPassword] = useState('');
+        const [agreedToTerms, setAgreedToTerms] = useState(false);
+        const [showPassword, setShowPassword] = useState(false);
+        const [currentFeature, setCurrentFeature] = useState(0);
+
+        const features = [
+            { title: "Resume Optimization", description: "Get personalized resume feedback" },
+            { title: "Interview Practice", description: "Practice with AI-powered simulations" },
+            { title: "Job Matching", description: "Find jobs that match your skills" },
+            { title: "Career Support", description: "Ongoing support from EDITH" }
+        ];
+
+        useEffect(() => {
+            const interval = setInterval(() => {
+                setCurrentFeature((prev) => (prev + 1) % features.length);
+            }, 3000);
+            return () => clearInterval(interval);
+        }, []);
+
+        const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const isValidPassword = (password) => password.length >= 8 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /[0-9]/.test(password);
+        const canSubmit = isValidEmail(email) && isValidPassword(password) && agreedToTerms;
+
+        return (
+            <div className="login-container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '100vh' }}>
+                <div className="login-left" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #9333EA 100%)', padding: '60px', display: 'flex', flexDirection: 'column', justifyContent: 'center', color: 'white' }}>
+                    <div style={{ marginBottom: '60px' }}>
+                        <div className="logo" style={{ color: 'white', fontSize: '32px' }}>
+                            <div style={{ width: '50px', height: '50px', background: 'white', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px' }}>👣</div>
+                            <span>Calm Steps</span>
                         </div>
                     </div>
+                    <h1 style={{ fontSize: '42px', marginBottom: '24px', fontWeight: '700' }}>Meet EDITH, Your AI Career Coach</h1>
+                    <div style={{ background: 'rgba(255, 255, 255, 0.15)', borderRadius: '20px', padding: '40px', minHeight: '200px' }}>
+                        <h3 style={{ fontSize: '24px', marginBottom: '12px' }}>{features[currentFeature].title}</h3>
+                        <p style={{ fontSize: '16px', opacity: 0.9 }}>{features[currentFeature].description}</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '8px', marginTop: '20px', justifyContent: 'center' }}>
+                        {features.map((_, index) => (
+                            <div key={index} style={{ width: currentFeature === index ? '32px' : '8px', height: '8px', background: 'rgba(255, 255, 255, 0.5)', borderRadius: '4px', transition: 'all 0.3s' }} />
+                        ))}
+                    </div>
+                    <p style={{ marginTop: '40px', fontSize: '18px', opacity: 0.9 }}>Make a Change that everyone gets surprised</p>
                 </div>
-            );
-        }
-        
-        function OnboardingQuestions({ onComplete, userData }) {
-            const [step, setStep] = useState(1);
-            const [roles, setRoles] = useState([]);
-            const [roleInput, setRoleInput] = useState('');
-            const [resume, setResume] = useState(null);
-            
-            const handleAddRole = () => {
-                if (roleInput.trim()) {
-                    setRoles([...roles, roleInput.trim()]);
-                    setRoleInput('');
-                }
-            };
-            
-            const handleFileUpload = (e) => {
-                const file = e.target.files[0];
-                if (file) setResume(file);
-            };
-            
-            const handleComplete = () => {
-                onComplete({ roles, resume });
-            };
-            
-            return (
-                <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
-                    <div style={{ width: '100%', maxWidth: '800px' }}>
-                        <div className="mb-30">
-                            <div className="progress-bar">
-                                <div className="progress-fill" style={{ width: `${(step / 2) * 100}%` }} />
-                            </div>
-                            <div className="progress-text">{step}/2</div>
+
+                <div style={{ padding: '60px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: 'white' }}>
+                    <div style={{ maxWidth: '400px', margin: '0 auto', width: '100%' }}>
+                        <h2 style={{ fontSize: '32px', marginBottom: '12px', color: '#1F2937' }}>Welcome Back!</h2>
+                        <p style={{ color: '#6B7280', marginBottom: '40px', fontSize: '16px' }}>Log in to continue your journey</p>
+
+                        <button className="btn btn-secondary" style={{ width: '100%', marginBottom: '24px', justifyContent: 'center', padding: '14px' }}>
+                            <span style={{ fontSize: '20px' }}>G</span> Log in with Google
+                        </button>
+
+                        <div style={{ textAlign: 'center', margin: '24px 0', color: '#6B7280' }}>or log in with email</div>
+
+                        <div className="input-group">
+                            <label className="input-label">Email</label>
+                            <input
+                                type="email"
+                                className="input-field"
+                                placeholder="your.email@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
+                            {email && !isValidEmail(email) && (
+                                <div style={{ color: '#EF4444', fontSize: '13px', marginTop: '4px' }}>
+                                    Please enter a valid email address
+                                </div>
+                            )}
                         </div>
-                        
-                        {step === 1 && (
-                            <div className="card">
-                                <div className="ai-character">😊</div>
-                                <h2 className="text-center mb-20" style={{ fontSize: '28px', color: '#1F2937' }}>
-                                    Hi! I'm EDITH, your AI career coach. What roles are you targeting?
-                                </h2>
-                                <p className="text-center mb-30" style={{ color: '#6B7280' }}>
-                                    Pick your focus — I'll help you move toward it faster 🚀
-                                </p>
-                                
-                                <div className="input-group">
-                                    <label className="input-label">Add your target roles</label>
-                                    <div style={{ display: 'flex', gap: '10px' }}>
-                                        <input 
-                                            type="text" 
-                                            className="input-field" 
-                                            placeholder="e.g., Data Scientist, ML Engineer" 
-                                            value={roleInput} 
-                                            onChange={(e) => setRoleInput(e.target.value)}
-                                            onKeyPress={(e) => {
-                                                if (e.key === 'Enter') handleAddRole();
-                                            }}
-                                        />
-                                        <button className="btn btn-primary" onClick={handleAddRole}>Add</button>
-                                    </div>
-                                </div>
-                                
-                                {roles.length > 0 && (
-                                    <div style={{ marginTop: '20px' }}>
-                                        {roles.map((role, index) => (
-                                            <div key={index} className="tag tag-purple">
-                                                {role}
-                                                <span className="tag-close" onClick={() => setRoles(roles.filter((_, i) => i !== index))}>✕</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-                                
-                                <div className="text-center mt-30">
-                                    <button 
-                                        className="btn btn-primary" 
-                                        onClick={() => setStep(2)} 
-                                        disabled={roles.length === 0}
-                                    >
-                                        Continue
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-                        
-                        {step === 2 && (
-                            <div className="card">
-                                <div className="ai-character">😊</div>
-                                <h2 className="text-center mb-30" style={{ fontSize: '28px', color: '#1F2937' }}>
-                                    Share your resume to unlock smarter coaching
-                                </h2>
-                                
-                                <input 
-                                    type="file" 
-                                    id="resumeUpload" 
-                                    accept=".pdf,.doc,.docx" 
-                                    onChange={handleFileUpload} 
-                                    style={{ display: 'none' }} 
+
+                        <div className="input-group">
+                            <label className="input-label">Password</label>
+                            <div style={{ position: 'relative' }}>
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    className="input-field"
+                                    placeholder="Enter your password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
                                 />
-                                
-                                {!resume ? (
-                                    <label htmlFor="resumeUpload" className="file-upload-area">
-                                        <div className="file-upload-icon">⬆</div>
-                                        <div className="file-upload-text">Drop your resume here or click to upload</div>
-                                        <div className="file-upload-hint">Supports PDF, DOC, DOCX (up to 5MB)</div>
-                                    </label>
-                                ) : (
-                                    <div className="card" style={{ background: '#D1FAE5', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                            <div style={{ fontSize: '32px' }}>📄</div>
-                                            <div>
-                                                <div style={{ fontWeight: '600', color: '#1F2937' }}>{resume.name}</div>
-                                                <div style={{ fontSize: '14px', color: '#6B7280' }}>{(resume.size / 1024).toFixed(2)} KB</div>
-                                            </div>
-                                        </div>
-                                        <button className="btn btn-secondary" onClick={() => setResume(null)}>Remove</button>
-                                    </div>
-                                )}
-                                
-                                <div className="flex-between mt-30">
-                                    <button className="btn btn-secondary" onClick={() => setStep(1)}>Back</button>
-                                    <button 
-                                        className="btn btn-primary" 
-                                        onClick={handleComplete} 
-                                        disabled={!resume}
-                                    >
-                                        Get Started ✨
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </div>
-            );
-        }
-        
-        function MainApp({ userData, setUserData }) {
-            const [currentPage, setCurrentPage] = useState('home');
-            
-            return (
-                <>
-                    <nav className="navbar">
-                        <div className="container navbar-content">
-                            <div className="logo">
-                                <div style={{ width: '40px', height: '40px', background: '#7C3AED', color: 'white', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>👣</div>
-                                <span>Calm Steps</span>
-                            </div>
-                            <div className="nav-links">
-                                <div 
-                                    className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
-                                    onClick={() => setCurrentPage('home')}
+                                <button
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px' }}
                                 >
-                                    Home
-                                </div>
-                                <div className="nav-link" onClick={() => setCurrentPage('profile')}>
-                                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#7C3AED', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>
-                                        {userData.name ? userData.name.charAt(0).toUpperCase() : 'U'}
-                                    </div>
-                                    <span>{userData.name || 'User'}</span>
-                                </div>
+                                    {showPassword ? '👁' : '👁‍🗨'}
+                                </button>
                             </div>
+                            {password && !isValidPassword(password) && (
+                                <div style={{ color: '#EF4444', fontSize: '13px', marginTop: '4px' }}>
+                                    Password must be at least 8 characters with uppercase, lowercase, and numbers
+                                </div>
+                            )}
                         </div>
-                    </nav>
-                    
-                    <div className="sidebar">
-                        <div className={`sidebar-icon ${currentPage === 'home' ? 'active' : ''}`} onClick={() => setCurrentPage('home')} title="Home">🏠</div>
-                        <div className={`sidebar-icon ${currentPage === 'resume' ? 'active' : ''}`} onClick={() => setCurrentPage('resume')} title="Resume">📄</div>
-                        <div className={`sidebar-icon ${currentPage === 'jobs' ? 'active' : ''}`} onClick={() => setCurrentPage('jobs')} title="My Jobs">💼</div>
-                        <div className={`sidebar-icon ${currentPage === 'interview' ? 'active' : ''}`} onClick={() => setCurrentPage('interview')} title="Interview">🎤</div>
-                        <div className={`sidebar-icon ${currentPage === 'progress' ? 'active' : ''}`} onClick={() => setCurrentPage('progress')} title="Progress">🕐</div>
-                        <div className={`sidebar-icon ${currentPage === 'profile' ? 'active' : ''}`} onClick={() => setCurrentPage('profile')} title="Profile">👤</div>
-                    </div>
-                    
-                    <div className="main-content">
-                        {currentPage === 'home' && <HomePage onNavigate={setCurrentPage} userData={userData} />}
-                        {currentPage === 'resume' && <ResumePage />}
-                        {currentPage === 'interview' && <InterviewPage />}
-                        {currentPage === 'profile' && <ProfilePage userData={userData} setUserData={setUserData} />}
-                        {currentPage === 'jobs' && <JobsPage />}
-                        {currentPage === 'progress' && <ProgressPage />}
-                    </div>
-                </>
-            );
-        }
-        
-        function HomePage({ onNavigate, userData }) {
-            return (
-                <div className="container">
-                    <div className="grid grid-2" style={{ gap: '30px' }}>
-                        <div>
-                            <div className="card" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #9333EA 100%)', color: 'white' }}>
-                                <h3 style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                    ✨ Start here: Your next opportunity is just one resume away
-                                </h3>
-                            </div>
-                            
-                            <div className="card">
-                                <div className="card-header">
-                                    <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>📄</div>
-                                    <div className="card-title">Perfect Your Resume</div>
-                                </div>
-                                <div className="card-description">
-                                    Upload your resume for personalized optimization that makes you stand out instantly
-                                </div>
-                                <button className="btn btn-primary" onClick={() => onNavigate('resume')} style={{ width: '100%', justifyContent: 'center' }}>
-                                    Perfect My Resume ✨
-                                </button>
-                            </div>
-                            
-                            <div className="card">
-                                <div className="card-header">
-                                    <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>🎤</div>
-                                    <div className="card-title">Master Technical Interviews</div>
-                                </div>
-                                <div className="card-description">
-                                    Practice with AI-powered interview simulations
-                                </div>
-                                <button className="btn btn-primary" onClick={() => onNavigate('interview')} style={{ width: '100%', justifyContent: 'center' }}>
-                                    Start Practice
-                                </button>
-                            </div>
+
+                        <div style={{ textAlign: 'right', marginBottom: '20px' }}>
+                            <a href="#" style={{ color: '#7C3AED', textDecoration: 'none', fontSize: '14px' }}>Forgot password?</a>
                         </div>
-                        
-                        <div>
-                            <div className="card" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)', color: 'white', textAlign: 'center' }}>
-                                <div className="ai-character">😊</div>
-                                <h2 style={{ fontSize: '28px', marginBottom: '12px' }}>
-                                    Hi {userData.name || 'there'}! 👋 I'm EDITH,<br />your AI career coach
-                                </h2>
-                                <p style={{ fontSize: '16px', opacity: 0.95, lineHeight: '1.6' }}>
-                                    I'm here to help you perfect your resume, practice interviews, and land your dream job.
-                                </p>
-                            </div>
-                            
-                            <div className="card">
-                                <div className="card-header">
-                                    <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>💼</div>
-                                    <div className="card-title">Get Job Matches</div>
-                                </div>
-                                <div className="card-description">
-                                    Upload your resume to unlock job recommendations
-                                </div>
-                                <button className="btn btn-primary" onClick={() => onNavigate('resume')} style={{ width: '100%', justifyContent: 'center' }}>
-                                    ⬆ Upload Resume
-                                </button>
-                            </div>
+
+                        <div className="checkbox-group">
+                            <input
+                                type="checkbox"
+                                id="terms"
+                                className="checkbox-input"
+                                checked={agreedToTerms}
+                                onChange={(e) => setAgreedToTerms(e.target.checked)}
+                            />
+                            <label htmlFor="terms" style={{ color: '#6B7280', fontSize: '14px' }}>
+                                I agree to the <a href="#" style={{ color: '#7C3AED' }}>Terms and Conditions</a>
+                            </label>
+                        </div>
+
+                        <button
+                            className="btn btn-primary"
+                            style={{ width: '100%', justifyContent: 'center', padding: '14px' }}
+                            onClick={() => onLogin(email)}
+                            disabled={!canSubmit}
+                        >
+                            Log In
+                        </button>
+
+                        <div style={{ textAlign: 'center', marginTop: '24px', color: '#6B7280' }}>
+                            Don't have an account? <a href="#" style={{ color: '#7C3AED', fontWeight: '500' }}>Start Free Trial</a>
                         </div>
                     </div>
                 </div>
-            );
-        }
-        
-        function ResumePage() {
-            const [resume, setResume] = useState(null);
-            
-            return (
-                <div className="container" style={{ maxWidth: '1000px' }}>
-                    <div className="card">
-                        <h2 className="mb-30">Perfect Your Resume</h2>
-                        
-                        <input 
-                            type="file" 
-                            id="resumeUpload" 
-                            accept=".pdf,.doc,.docx" 
-                            onChange={(e) => {
-                                if (e.target.files[0]) setResume(e.target.files[0]);
-                            }} 
-                            style={{ display: 'none' }} 
-                        />
-                        
-                        {!resume ? (
-                            <label htmlFor="resumeUpload" className="file-upload-area">
-                                <div className="file-upload-icon">⬆</div>
-                                <div className="file-upload-text">Drop your resume here</div>
-                                <div className="file-upload-hint">Drag & drop or click to upload (PDF, DOC, DOCX - Max 10MB)</div>
-                            </label>
-                        ) : (
-                            <div>
-                                <div className="card" style={{ background: '#D1FAE5' }}>
+            </div>
+        );
+    }
+
+    function OnboardingQuestions({ onComplete, userData }) {
+        const [step, setStep] = useState(1);
+        const [roles, setRoles] = useState([]);
+        const [roleInput, setRoleInput] = useState('');
+        const [resume, setResume] = useState(null);
+
+        const handleAddRole = () => {
+            if (roleInput.trim()) {
+                setRoles([...roles, roleInput.trim()]);
+                setRoleInput('');
+            }
+        };
+
+        const handleFileUpload = (e) => {
+            const file = e.target.files[0];
+            if (file) setResume(file);
+        };
+
+        const handleComplete = () => {
+            onComplete({ roles, resume });
+        };
+
+        return (
+            <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
+                <div style={{ width: '100%', maxWidth: '800px' }}>
+                    <div className="mb-30">
+                        <div className="progress-bar">
+                            <div className="progress-fill" style={{ width: `${(step / 2) * 100}%` }} />
+                        </div>
+                        <div className="progress-text">{step}/2</div>
+                    </div>
+
+                    {step === 1 && (
+                        <div className="card">
+                            <div className="ai-character">😊</div>
+                            <h2 className="text-center mb-20" style={{ fontSize: '28px', color: '#1F2937' }}>
+                                Hi! I'm EDITH, your AI career coach. What roles are you targeting?
+                            </h2>
+                            <p className="text-center mb-30" style={{ color: '#6B7280' }}>
+                                Pick your focus — I'll help you move toward it faster 🚀
+                            </p>
+
+                            <div className="input-group">
+                                <label className="input-label">Add your target roles</label>
+                                <div style={{ display: 'flex', gap: '10px' }}>
+                                    <input
+                                        type="text"
+                                        className="input-field"
+                                        placeholder="e.g., Data Scientist, ML Engineer"
+                                        value={roleInput}
+                                        onChange={(e) => setRoleInput(e.target.value)}
+                                        onKeyPress={(e) => {
+                                            if (e.key === 'Enter') handleAddRole();
+                                        }}
+                                    />
+                                    <button className="btn btn-primary" onClick={handleAddRole}>Add</button>
+                                </div>
+                            </div>
+
+                            {roles.length > 0 && (
+                                <div style={{ marginTop: '20px' }}>
+                                    {roles.map((role, index) => (
+                                        <div key={index} className="tag tag-purple">
+                                            {role}
+                                            <span className="tag-close" onClick={() => setRoles(roles.filter((_, i) => i !== index))}>✕</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className="text-center mt-30">
+                                <button
+                                    className="btn btn-primary"
+                                    onClick={() => setStep(2)}
+                                    disabled={roles.length === 0}
+                                >
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {step === 2 && (
+                        <div className="card">
+                            <div className="ai-character">😊</div>
+                            <h2 className="text-center mb-30" style={{ fontSize: '28px', color: '#1F2937' }}>
+                                Share your resume to unlock smarter coaching
+                            </h2>
+
+                            <input
+                                type="file"
+                                id="resumeUpload"
+                                accept=".pdf,.doc,.docx"
+                                onChange={handleFileUpload}
+                                style={{ display: 'none' }}
+                            />
+
+                            {!resume ? (
+                                <label htmlFor="resumeUpload" className="file-upload-area">
+                                    <div className="file-upload-icon">⬆</div>
+                                    <div className="file-upload-text">Drop your resume here or click to upload</div>
+                                    <div className="file-upload-hint">Supports PDF, DOC, DOCX (up to 5MB)</div>
+                                </label>
+                            ) : (
+                                <div className="card" style={{ background: '#D1FAE5', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                                         <div style={{ fontSize: '32px' }}>📄</div>
                                         <div>
-                                            <div style={{ fontWeight: '600' }}>{resume.name}</div>
+                                            <div style={{ fontWeight: '600', color: '#1F2937' }}>{resume.name}</div>
                                             <div style={{ fontSize: '14px', color: '#6B7280' }}>{(resume.size / 1024).toFixed(2)} KB</div>
                                         </div>
                                     </div>
+                                    <button className="btn btn-secondary" onClick={() => setResume(null)}>Remove</button>
                                 </div>
-                                <button className="btn btn-primary mt-30" style={{ width: '100%', justifyContent: 'center' }}>
-                                    Analyze Resume
+                            )}
+
+                            <div className="flex-between mt-30">
+                                <button className="btn btn-secondary" onClick={() => setStep(1)}>Back</button>
+                                <button
+                                    className="btn btn-primary"
+                                    onClick={handleComplete}
+                                    disabled={!resume}
+                                >
+                                    Get Started ✨
                                 </button>
                             </div>
-                        )}
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
+
+    function MainApp({ userData, setUserData }) {
+        const [currentPage, setCurrentPage] = useState('home');
+
+        return (
+            <>
+                <nav className="navbar">
+                    <div className="container navbar-content">
+                        <div className="logo">
+                            <div style={{ width: '40px', height: '40px', background: '#7C3AED', color: 'white', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>👣</div>
+                            <span>Calm Steps</span>
+                        </div>
+                        <div className="nav-links">
+                            <div
+                                className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
+                                onClick={() => setCurrentPage('home')}
+                            >
+                                Home
+                            </div>
+                            <div className="nav-link" onClick={() => setCurrentPage('profile')}>
+                                <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#7C3AED', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>
+                                    {userData.name ? userData.name.charAt(0).toUpperCase() : 'U'}
+                                </div>
+                                <span>{userData.name || 'User'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <div className="sidebar">
+                    <div className={`sidebar-icon ${currentPage === 'home' ? 'active' : ''}`} onClick={() => setCurrentPage('home')} title="Home">🏠</div>
+                    <div className={`sidebar-icon ${currentPage === 'resume' ? 'active' : ''}`} onClick={() => setCurrentPage('resume')} title="Resume">📄</div>
+                    <div className={`sidebar-icon ${currentPage === 'jobs' ? 'active' : ''}`} onClick={() => setCurrentPage('jobs')} title="My Jobs">💼</div>
+                    <div className={`sidebar-icon ${currentPage === 'interview' ? 'active' : ''}`} onClick={() => setCurrentPage('interview')} title="Interview">🎤</div>
+                    <div className={`sidebar-icon ${currentPage === 'progress' ? 'active' : ''}`} onClick={() => setCurrentPage('progress')} title="Progress">🕐</div>
+                    <div className={`sidebar-icon ${currentPage === 'profile' ? 'active' : ''}`} onClick={() => setCurrentPage('profile')} title="Profile">👤</div>
+                </div>
+
+                <div className="main-content">
+                    {currentPage === 'home' && <HomePage onNavigate={setCurrentPage} userData={userData} />}
+                    {currentPage === 'resume' && <ResumePage />}
+                    {currentPage === 'interview' && <InterviewPage />}
+                    {currentPage === 'profile' && <ProfilePage userData={userData} setUserData={setUserData} />}
+                    {currentPage === 'jobs' && <JobsPage />}
+                    {currentPage === 'progress' && <ProgressPage />}
+                </div>
+            </>
+        );
+    }
+
+    function HomePage({ onNavigate, userData }) {
+        return (
+            <div className="container">
+                <div className="grid grid-2" style={{ gap: '30px' }}>
+                    <div>
+                        <div className="card" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #9333EA 100%)', color: 'white' }}>
+                            <h3 style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                ✨ Start here: Your next opportunity is just one resume away
+                            </h3>
+                        </div>
+
+                        <div className="card">
+                            <div className="card-header">
+                                <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>📄</div>
+                                <div className="card-title">Perfect Your Resume</div>
+                            </div>
+                            <div className="card-description">
+                                Upload your resume for personalized optimization that makes you stand out instantly
+                            </div>
+                            <button className="btn btn-primary" onClick={() => onNavigate('resume')} style={{ width: '100%', justifyContent: 'center' }}>
+                                Perfect My Resume ✨
+                            </button>
+                        </div>
+
+                        <div className="card">
+                            <div className="card-header">
+                                <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>🎤</div>
+                                <div className="card-title">Master Technical Interviews</div>
+                            </div>
+                            <div className="card-description">
+                                Practice with AI-powered interview simulations
+                            </div>
+                            <button className="btn btn-primary" onClick={() => onNavigate('interview')} style={{ width: '100%', justifyContent: 'center' }}>
+                                Start Practice
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div className="card" style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)', color: 'white', textAlign: 'center' }}>
+                            <div className="ai-character">😊</div>
+                            <h2 style={{ fontSize: '28px', marginBottom: '12px' }}>
+                                Hi {userData.name || 'there'}! 👋 I'm EDITH,<br />your AI career coach
+                            </h2>
+                            <p style={{ fontSize: '16px', opacity: 0.95, lineHeight: '1.6' }}>
+                                I'm here to help you perfect your resume, practice interviews, and land your dream job.
+                            </p>
+                        </div>
+
+                        <div className="card">
+                            <div className="card-header">
+                                <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>💼</div>
+                                <div className="card-title">Get Job Matches</div>
+                            </div>
+                            <div className="card-description">
+                                Upload your resume to unlock job recommendations
+                            </div>
+                            <button className="btn btn-primary" onClick={() => onNavigate('resume')} style={{ width: '100%', justifyContent: 'center' }}>
+                                ⬆ Upload Resume
+                            </button>
+                        </div>
                     </div>
                 </div>
-            );
-        }
-        
-        function InterviewPage() {
-            return (
-                <div className="container">
-                    <div className="card text-center">
-                        <h2 className="mb-30">Interview Practice with EDITH</h2>
-                        <div style={{ width: '100%', maxWidth: '800px', height: '600px', margin: '0 auto', background: '#F8F9FA', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #7C3AED' }}>
-                            <div>
-                                <div className="ai-character" style={{ width: '120px', height: '120px', margin: '0 auto 20px', fontSize: '60px' }}>🤖</div>
-                                <h3 style={{ marginBottom: '12px' }}>AI Avatar Integration</h3>
-                                <p style={{ color: '#6B7280', maxWidth: '400px', margin: '0 auto' }}>
-                                    The D-ID AI avatar will be embedded here. Use the embed code from d-id.com to integrate the interactive AI interview coach.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            );
-        }
-        
-        function ProfilePage({ userData, setUserData }) {
-            const [name, setName] = useState(userData.name || '');
-            const [location, setLocation] = useState('');
-            const [careerStage, setCareerStage] = useState('');
-            
-            const handleSave = () => {
-                setUserData({ ...userData, name, location, careerStage });
-                alert('Profile updated successfully!');
-            };
-            
-            return (
-                <div className="container" style={{ maxWidth: '800px' }}>
-                    <div className="card">
-                        <h2 className="mb-30">Profile Settings</h2>
-                        <div className="text-center mb-30">
-                            <div style={{ width: '100px', height: '100px', borderRadius: '50%', background: '#7C3AED', color: 'white', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '48px', marginBottom: '16px' }}>
-                                {name ? name.charAt(0).toUpperCase() : 'U'}
-                            </div>
-                            <div>
-                                <button className="btn btn-secondary" style={{ fontSize: '14px' }}>📷 Change Photo</button>
-                            </div>
-                        </div>
-                        
-                        <div className="input-group">
-                            <label className="input-label">Full Name</label>
-                            <input type="text" className="input-field" value={name} onChange={(e) => setName(e.target.value)} />
-                        </div>
-                        
-                        <div className="input-group">
-                            <label className="input-label">Email</label>
-                            <input type="email" className="input-field" value={userData.email || ''} disabled style={{ background: '#F3F4F6', cursor: 'not-allowed' }} />
-                            <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>🔒 Email cannot be changed</div>
-                        </div>
-                        
-                        <div className="input-group">
-                            <label className="input-label">Location (optional)</label>
-                            <input type="text" className="input-field" placeholder="City, State, Country" value={location} onChange={(e) => setLocation(e.target.value)} />
-                        </div>
-                        
-                        <div className="input-group">
-                            <label className="input-label">Career Stage</label>
-                            <select className="input-field" value={careerStage} onChange={(e) => setCareerStage(e.target.value)}>
-                                <option value="">Select your career stage</option>
-                                <option value="student">Student</option>
-                                <option value="entry">Entry Level (0-2 years)</option>
-                                <option value="mid">Mid Level (3-5 years)</option>
-                                <option value="senior">Senior (6-10 years)</option>
-                            </select>
-                        </div>
-                        
-                        <div className="mt-30">
-                            <button className="btn btn-primary" style={{ marginRight: '12px' }} onClick={handleSave}>Save Changes</button>
-                            <button className="btn btn-secondary">Cancel</button>
-                        </div>
-                        
-                        <div className="mt-30" style={{ borderTop: '1px solid #E5E7EB', paddingTop: '30px' }}>
-                            <h3 className="mb-20" style={{ fontSize: '20px', color: '#EF4444' }}>Account Actions</h3>
-                            <div className="card" style={{ background: '#FEE2E2', border: '1px solid #EF4444' }}>
-                                <div className="flex-between">
+            </div>
+        );
+    }
+
+    function ResumePage() {
+        const [resume, setResume] = useState(null);
+        const [jobDescription, setJobDescription] = useState('');
+        const [isAnalyzing, setIsAnalyzing] = useState(false);
+        const [analysisComplete, setAnalysisComplete] = useState(false);
+        const [analysisProgress, setAnalysisProgress] = useState(0);
+        const [results, setResults] = useState(null);
+
+        const analyzeResume = async () => {
+            setIsAnalyzing(true);
+            setAnalysisProgress(0);
+
+            // Simulate animation while backend processes
+            const animationInterval = setInterval(() => {
+                setAnalysisProgress(prev => {
+                    if (prev >= 95) return prev;
+                    return prev + 5;
+                });
+            }, 300);
+
+            try {
+                // Create FormData to send file to backend
+                const formData = new FormData();
+                formData.append('resume', resume);
+                formData.append('jobDescription', jobDescription || '');
+
+                // Call Python backend API
+                const response = await fetch('http://localhost:5050/api/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                clearInterval(animationInterval);
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Analysis failed');
+                }
+
+                const results = await response.json();
+                setAnalysisProgress(100);
+
+                setTimeout(() => {
+                    setResults(results);
+                    setIsAnalyzing(false);
+                    setAnalysisComplete(true);
+                }, 500);
+
+            } catch (error) {
+                clearInterval(animationInterval);
+                console.error('Analysis error:', error);
+                setIsAnalyzing(false);
+                alert('⚠️ Analysis Error\n\n' + error.message + '\n\nMake sure the Python backend is running:\npython resume_analyzer_backend.py');
+            }
+        };
+
+        return (
+            <div className="container" style={{ maxWidth: '1000px' }}>
+                <div className="card">
+                    <h2 className="mb-30">Perfect Your Resume</h2>
+
+                    <input
+                        type="file"
+                        id="resumeUpload"
+                        accept=".pdf,.doc,.docx"
+                        onChange={(e) => {
+                            if (e.target.files[0]) {
+                                setResume(e.target.files[0]);
+                                setAnalysisComplete(false);
+                            }
+                        }}
+                        style={{ display: 'none' }}
+                    />
+
+                    {!resume ? (
+                        <label htmlFor="resumeUpload" className="file-upload-area">
+                            <div className="file-upload-icon">⬆</div>
+                            <div className="file-upload-text">Drop your resume here</div>
+                            <div className="file-upload-hint">Drag & drop or click to upload (PDF, DOC, DOCX - Max 10MB)</div>
+                        </label>
+                    ) : !isAnalyzing && !analysisComplete ? (
+                        <div>
+                            <div className="card" style={{ background: '#D1FAE5' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                    <div style={{ fontSize: '32px' }}>📄</div>
                                     <div>
-                                        <div style={{ fontWeight: '600', marginBottom: '4px' }}>Delete Account</div>
-                                        <div style={{ fontSize: '14px', color: '#6B7280' }}>Permanently delete your account and all data</div>
+                                        <div style={{ fontWeight: '600' }}>{resume.name}</div>
+                                        <div style={{ fontSize: '14px', color: '#6B7280' }}>{(resume.size / 1024).toFixed(2)} KB</div>
                                     </div>
-                                    <button 
-                                        className="btn" 
-                                        style={{ background: '#EF4444', color: 'white' }}
-                                        onClick={() => {
-                                            if (window.confirm('Are you sure you want to delete your account?')) {
-                                                alert('Account deletion requested.');
-                                            }
+                                </div>
+                            </div>
+
+                            <div className="input-group mt-20">
+                                <label className="input-label">Job Description (Optional but Recommended)</label>
+                                <textarea
+                                    className="input-field textarea-field"
+                                    placeholder="Paste the job description here for more accurate analysis..."
+                                    value={jobDescription}
+                                    onChange={(e) => setJobDescription(e.target.value)}
+                                    style={{ minHeight: '120px' }}
+                                />
+                                <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>
+                                    💡 Adding a job description helps us tailor the analysis to your target role
+                                </div>
+                            </div>
+
+                            <button
+                                className="btn btn-primary mt-20"
+                                style={{ width: '100%', justifyContent: 'center' }}
+                                onClick={analyzeResume}
+                            >
+                                Analyze Resume
+                            </button>
+                        </div>
+                    ) : isAnalyzing ? (
+                        <div className="scanning-animation">
+                            <div className="scan-line"></div>
+                            <div className="particles">
+                                {[...Array(20)].map((_, i) => (
+                                    <div
+                                        key={i}
+                                        className="particle"
+                                        style={{
+                                            left: `${Math.random() * 100}%`,
+                                            top: `${Math.random() * 100}%`,
+                                            animationDelay: `${Math.random() * 3}s`,
+                                            animationDuration: `${2 + Math.random() * 2}s`
                                         }}
-                                    >
-                                        Delete Account
-                                    </button>
+                                    />
+                                ))}
+                            </div>
+
+                            <div className="ai-brain">
+                                <div style={{ fontSize: '80px' }}>🧠</div>
+                                <div className="neural-network">
+                                    {[...Array(6)].map((_, i) => (
+                                        <div
+                                            key={i}
+                                            className="neural-dot"
+                                            style={{
+                                                left: `${15 + (i % 3) * 35}%`,
+                                                top: `${i < 3 ? 20 : 70}%`,
+                                                animationDelay: `${i * 0.2}s`
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            <h2 style={{ fontSize: '28px', fontWeight: '700', marginBottom: '16px' }}>
+                                Analyzing Your Resume
+                            </h2>
+                            <p style={{ fontSize: '16px', opacity: 0.9, marginBottom: '30px' }}>
+                                Our AI is reviewing every detail...
+                            </p>
+
+                            <div className="progress-bar" style={{ maxWidth: '400px', margin: '0 auto 30px' }}>
+                                <div className="progress-fill" style={{ width: `${analysisProgress}%` }}></div>
+                            </div>
+
+                            <div className="analysis-steps">
+                                <div className="analysis-step" style={{ animationDelay: '0s' }}>
+                                    <div className="step-icon">📄</div>
+                                    <div className="step-content">
+                                        <strong>Content Analysis</strong>
+                                        <div style={{ fontSize: '14px', opacity: 0.9 }}>Reviewing structure and formatting</div>
+                                    </div>
+                                    <div className="step-spinner"></div>
+                                </div>
+
+                                <div className="analysis-step" style={{ animationDelay: '0.2s' }}>
+                                    <div className="step-icon">🎯</div>
+                                    <div className="step-content">
+                                        <strong>Keyword Optimization</strong>
+                                        <div style={{ fontSize: '14px', opacity: 0.9 }}>Analyzing industry keywords</div>
+                                    </div>
+                                    <div className="step-spinner"></div>
+                                </div>
+
+                                <div className="analysis-step" style={{ animationDelay: '0.4s' }}>
+                                    <div className="step-icon">📊</div>
+                                    <div className="step-content">
+                                        <strong>ATS Compatibility</strong>
+                                        <div style={{ fontSize: '14px', opacity: 0.9 }}>Checking system readability</div>
+                                    </div>
+                                    <div className="step-spinner"></div>
+                                </div>
+
+                                <div className="analysis-step" style={{ animationDelay: '0.6s' }}>
+                                    <div className="step-icon">💡</div>
+                                    <div className="step-content">
+                                        <strong>Generating Insights</strong>
+                                        <div style={{ fontSize: '14px', opacity: 0.9 }}>Creating recommendations</div>
+                                    </div>
+                                    <div className="step-spinner"></div>
                                 </div>
                             </div>
                         </div>
+                    ) : (
+                        <div>
+                            {results ? (
+                                <>
+                                    <div className="card" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', color: 'white', textAlign: 'center', padding: '40px' }}>
+                                        <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '30px' }}>
+                                            Resume Analysis Complete! 🎉
+                                        </h2>
+
+                                        <div style={{ width: '180px', height: '180px', margin: '0 auto 30px', position: 'relative' }}>
+                                            <div style={{
+                                                width: '100%',
+                                                height: '100%',
+                                                borderRadius: '50%',
+                                                background: `conic-gradient(white ${results.overallScore * 3.6}deg, rgba(255,255,255,0.2) ${results.overallScore * 3.6}deg)`,
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center'
+                                            }}>
+                                                <div style={{
+                                                    width: '140px',
+                                                    height: '140px',
+                                                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                                                    borderRadius: '50%',
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center'
+                                                }}>
+                                                    <div style={{ fontSize: '48px', fontWeight: '700' }}>{results.overallScore}</div>
+                                                    <div style={{ fontSize: '14px', opacity: 0.9 }}>/100</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <p style={{ fontSize: '16px', opacity: 0.95, marginBottom: '30px' }}>
+                                            {results.summary}
+                                        </p>
+
+                                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '15px', marginTop: '30px' }}>
+                                            <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                                <div style={{ fontSize: '24px', marginBottom: '8px' }}>📄</div>
+                                                <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{results.metrics.formatting}</div>
+                                                <div style={{ fontSize: '13px', opacity: 0.9 }}>Formatting</div>
+                                            </div>
+                                            <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                                <div style={{ fontSize: '24px', marginBottom: '8px' }}>🎯</div>
+                                                <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{results.metrics.keywords}</div>
+                                                <div style={{ fontSize: '13px', opacity: 0.9 }}>Keywords</div>
+                                            </div>
+                                            <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                                <div style={{ fontSize: '24px', marginBottom: '8px' }}>⭐</div>
+                                                <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{results.metrics.experience}</div>
+                                                <div style={{ fontSize: '13px', opacity: 0.9 }}>Experience</div>
+                                            </div>
+                                            <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                                <div style={{ fontSize: '24px', marginBottom: '8px' }}>✓</div>
+                                                <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{results.metrics.atsCompatibility}</div>
+                                                <div style={{ fontSize: '13px', opacity: 0.9 }}>ATS Score</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="card mt-20">
+                                        <h3 style={{ fontSize: '20px', fontWeight: '700', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                            ⭐ Your Strengths
+                                        </h3>
+                                        {results.strengths.map((strength, index) => (
+                                            <div key={index} style={{
+                                                display: 'flex',
+                                                gap: '12px',
+                                                padding: '15px',
+                                                background: '#D1FAE5',
+                                                borderRadius: '10px',
+                                                marginBottom: '10px',
+                                                borderLeft: '4px solid #10B981'
+                                            }}>
+                                                <div style={{ fontSize: '20px' }}>✓</div>
+                                                <div style={{ flex: 1, fontWeight: '500' }}>{strength}</div>
+                                            </div>
+                                        ))}
+
+                                        <h3 style={{ fontSize: '20px', fontWeight: '700', marginTop: '30px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                            💡 Recommendations for Improvement
+                                        </h3>
+                                        {results.improvements.map((item, index) => (
+                                            <div key={index} style={{
+                                                padding: '20px',
+                                                background: '#F8F9FA',
+                                                borderRadius: '12px',
+                                                marginBottom: '15px',
+                                                borderLeft: '4px solid #7C3AED'
+                                            }}>
+                                                <div style={{ fontWeight: '600', color: '#7C3AED', marginBottom: '8px', fontSize: '15px' }}>
+                                                    {item.category}
+                                                </div>
+                                                <div style={{ marginBottom: '10px', color: '#6B7280', fontSize: '14px' }}>
+                                                    {item.issue}
+                                                </div>
+                                                <div style={{
+                                                    fontSize: '14px',
+                                                    background: 'white',
+                                                    padding: '12px',
+                                                    borderRadius: '8px',
+                                                    borderLeft: '3px solid #7C3AED'
+                                                }}>
+                                                    <strong>💡 Suggestion:</strong> {item.suggestion}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="card" style={{ background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)', color: 'white', textAlign: 'center', padding: '40px' }}>
+                                    <div style={{ fontSize: '64px', marginBottom: '20px' }}>✅</div>
+                                    <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '12px' }}>
+                                        Analysis Complete!
+                                    </h2>
+                                    <p style={{ fontSize: '18px', opacity: 0.95 }}>
+                                        Your resume has been analyzed and optimized
+                                    </p>
+                                </div>
+                            )}
+
+                            <div className="mt-20">
+                                <button
+                                    className="btn btn-primary"
+                                    style={{ width: '100%', justifyContent: 'center' }}
+                                    onClick={() => {
+                                        setResume(null);
+                                        setJobDescription('');
+                                        setAnalysisComplete(false);
+                                        setResults(null);
+                                    }}
+                                >
+                                    Analyze Another Resume
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
+
+    function InterviewPage() {
+        return (
+            <div className="container">
+                <div className="card text-center">
+                    <h2 className="mb-30">Interview Practice with EDITH</h2>
+                    <div style={{ width: '100%', maxWidth: '800px', height: '600px', margin: '0 auto', background: '#F8F9FA', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #7C3AED' }}>
+                        <div>
+                            <div className="ai-character" style={{ width: '120px', height: '120px', margin: '0 auto 20px', fontSize: '60px' }}>🤖</div>
+                            <h3 style={{ marginBottom: '12px' }}>AI Avatar Integration</h3>
+                            <p style={{ color: '#6B7280', maxWidth: '400px', margin: '0 auto' }}>
+                                The D-ID AI avatar will be embedded here. Use the embed code from d-id.com to integrate the interactive AI interview coach.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            );
-        }
-        
-        function JobsPage() {
-            return (
-                <div className="container">
-                    <div className="card text-center">
-                        <h2 className="mb-20">My Job Matches</h2>
-                        <p style={{ color: '#6B7280' }}>Upload your resume to see personalized job matches</p>
+            </div>
+        );
+    }
+
+    function ProfilePage({ userData, setUserData }) {
+        const [name, setName] = useState(userData.name || '');
+        const [location, setLocation] = useState('');
+        const [careerStage, setCareerStage] = useState('');
+
+        const handleSave = () => {
+            setUserData({ ...userData, name, location, careerStage });
+            alert('Profile updated successfully!');
+        };
+
+        return (
+            <div className="container" style={{ maxWidth: '800px' }}>
+                <div className="card">
+                    <h2 className="mb-30">Profile Settings</h2>
+                    <div className="text-center mb-30">
+                        <div style={{ width: '100px', height: '100px', borderRadius: '50%', background: '#7C3AED', color: 'white', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '48px', marginBottom: '16px' }}>
+                            {name ? name.charAt(0).toUpperCase() : 'U'}
+                        </div>
+                        <div>
+                            <button className="btn btn-secondary" style={{ fontSize: '14px' }}>📷 Change Photo</button>
+                        </div>
                     </div>
-                </div>
-            );
-        }
-        
-        function ProgressPage() {
-            return (
-                <div className="container">
-                    <div className="card">
-                        <h2 className="mb-30">Progress Hub</h2>
-                        <div className="grid grid-3">
-                            <div className="card" style={{ background: '#E9D5FF' }}>
-                                <div style={{ fontSize: '40px', marginBottom: '12px' }}>📄</div>
-                                <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
-                                <div style={{ color: '#6B7280' }}>Resumes Optimized</div>
-                            </div>
-                            <div className="card" style={{ background: '#D1FAE5' }}>
-                                <div style={{ fontSize: '40px', marginBottom: '12px' }}>🎤</div>
-                                <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
-                                <div style={{ color: '#6B7280' }}>Practice Sessions</div>
-                            </div>
-                            <div className="card" style={{ background: '#FEF3C7' }}>
-                                <div style={{ fontSize: '40px', marginBottom: '12px' }}>💼</div>
-                                <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
-                                <div style={{ color: '#6B7280' }}>Jobs Applied</div>
+
+                    <div className="input-group">
+                        <label className="input-label">Full Name</label>
+                        <input type="text" className="input-field" value={name} onChange={(e) => setName(e.target.value)} />
+                    </div>
+
+                    <div className="input-group">
+                        <label className="input-label">Email</label>
+                        <input type="email" className="input-field" value={userData.email || ''} disabled style={{ background: '#F3F4F6', cursor: 'not-allowed' }} />
+                        <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>🔒 Email cannot be changed</div>
+                    </div>
+
+                    <div className="input-group">
+                        <label className="input-label">Location (optional)</label>
+                        <input type="text" className="input-field" placeholder="City, State, Country" value={location} onChange={(e) => setLocation(e.target.value)} />
+                    </div>
+
+                    <div className="input-group">
+                        <label className="input-label">Career Stage</label>
+                        <select className="input-field" value={careerStage} onChange={(e) => setCareerStage(e.target.value)}>
+                            <option value="">Select your career stage</option>
+                            <option value="student">Student</option>
+                            <option value="entry">Entry Level (0-2 years)</option>
+                            <option value="mid">Mid Level (3-5 years)</option>
+                            <option value="senior">Senior (6-10 years)</option>
+                        </select>
+                    </div>
+
+                    <div className="mt-30">
+                        <button className="btn btn-primary" style={{ marginRight: '12px' }} onClick={handleSave}>Save Changes</button>
+                        <button className="btn btn-secondary">Cancel</button>
+                    </div>
+
+                    <div className="mt-30" style={{ borderTop: '1px solid #E5E7EB', paddingTop: '30px' }}>
+                        <h3 className="mb-20" style={{ fontSize: '20px', color: '#EF4444' }}>Account Actions</h3>
+                        <div className="card" style={{ background: '#FEE2E2', border: '1px solid #EF4444' }}>
+                            <div className="flex-between">
+                                <div>
+                                    <div style={{ fontWeight: '600', marginBottom: '4px' }}>Delete Account</div>
+                                    <div style={{ fontSize: '14px', color: '#6B7280' }}>Permanently delete your account and all data</div>
+                                </div>
+                                <button
+                                    className="btn"
+                                    style={{ background: '#EF4444', color: 'white' }}
+                                    onClick={() => {
+                                        if (window.confirm('Are you sure you want to delete your account?')) {
+                                            alert('Account deletion requested.');
+                                        }
+                                    }}
+                                >
+                                    Delete Account
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
-            );
-        }
-        
-        ReactDOM.render(<App />, document.getElementById('root'));
-    </script>
+            </div>
+        );
+    }
+
+    function JobsPage() {
+        return (
+            <div className="container">
+                <div className="card text-center">
+                    <h2 className="mb-20">My Job Matches</h2>
+                    <p style={{ color: '#6B7280' }}>Upload your resume to see personalized job matches</p>
+                </div>
+            </div>
+        );
+    }
+
+    function ProgressPage() {
+        return (
+            <div className="container">
+                <div className="card">
+                    <h2 className="mb-30">Progress Hub</h2>
+                    <div className="grid grid-3">
+                        <div className="card" style={{ background: '#E9D5FF' }}>
+                            <div style={{ fontSize: '40px', marginBottom: '12px' }}>📄</div>
+                            <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
+                            <div style={{ color: '#6B7280' }}>Resumes Optimized</div>
+                        </div>
+                        <div className="card" style={{ background: '#D1FAE5' }}>
+                            <div style={{ fontSize: '40px', marginBottom: '12px' }}>🎤</div>
+                            <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
+                            <div style={{ color: '#6B7280' }}>Practice Sessions</div>
+                        </div>
+                        <div className="card" style={{ background: '#FEF3C7' }}>
+                            <div style={{ fontSize: '40px', marginBottom: '12px' }}>💼</div>
+                            <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
+                            <div style={{ color: '#6B7280' }}>Jobs Applied</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+</script>
 </body>
 </html>
