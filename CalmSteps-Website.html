@@ -7,6 +7,16 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<<<<<<< HEAD
+=======
+    
+    <!-- Export libraries -->
+    <script src="https://unpkg.com/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+    <!-- Minimal, safe sanitizer for model HTML -->
+    <script src="https://unpkg.com/dompurify@3.1.6/dist/purify.min.js"></script>
+    
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
     <style>
         * {
             margin: 0;
@@ -45,7 +55,11 @@
         .nav-link { display: flex; align-items: center; gap: 8px; color: var(--text-gray); text-decoration: none; font-size: 15px; padding: 8px 16px; border-radius: 8px; transition: all 0.2s; cursor: pointer; }
         .nav-link:hover, .nav-link.active { background: var(--lighter-purple); color: var(--primary-purple); }
 
+<<<<<<< HEAD
         .sidebar { position: fixed; left: 0; top: 70px; width: 80px; height: calc(100vh - 70px); background: var(--white); border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 20px; }
+=======
+        .sidebar { position: fixed; left: 0; top: 70px; width: 80px; height: calc(100vh - 70px); background: var(--white); border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 20px; z-index: 50; }
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
         .sidebar-icon { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: var(--text-gray); cursor: pointer; transition: all 0.2s; font-size: 24px; }
         .sidebar-icon:hover { background: var(--lighter-purple); color: var(--primary-purple); }
         .sidebar-icon.active { background: var(--primary-purple); color: var(--white); }
@@ -59,6 +73,10 @@
         .btn-secondary:hover { background: var(--lighter-purple); }
         .btn-success { background: var(--success-green); color: var(--white); }
         .btn-success:hover { background: #059669; transform: translateY(-2px); }
+<<<<<<< HEAD
+=======
+        .btn-small { padding: 8px 16px; font-size: 14px; }
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 
         .card { background: var(--white); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); margin-bottom: 20px; }
         .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
@@ -235,6 +253,56 @@
             50% { opacity: 1; }
         }
 
+<<<<<<< HEAD
+=======
+        /* Job Styles */
+        .search-box { width: 100%; padding: 15px; border: 2px solid #E5E7EB; border-radius: 12px; font-size: 16px; margin-bottom: 20px; }
+        .search-box:focus { outline: none; border-color: var(--primary-purple); }
+
+        .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+        .filters-grid select { padding: 10px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit; }
+        .filters-grid select:focus { outline: none; border-color: var(--primary-purple); }
+
+        .jobs-count { margin-bottom: 20px; color: var(--text-gray); font-size: 14px; font-weight: 500; }
+
+        .job-card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; }
+        .job-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .job-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+        .job-card-header h3 { font-size: 20px; color: #1F2937; margin-bottom: 8px; }
+        .job-meta { display: flex; gap: 8px; color: #6B7280; font-size: 14px; align-items: center; flex-wrap: wrap; }
+        .job-salary { font-size: 18px; font-weight: 600; color: #10B981; white-space: nowrap; }
+        .job-details p { color: #4B5563; line-height: 1.6; margin-bottom: 16px; }
+        .job-tags { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .job-skills { margin-bottom: 20px; color: #4B5563; }
+        .skill-tag { display: inline-block; background: #F3F4F6; color: #374151; padding: 4px 10px; border-radius: 8px; font-size: 12px; margin-left: 8px; margin-top: 4px; cursor: pointer; }
+        .skill-tag.selected { background: #7C3AED; color: white; }
+        .job-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+        /* Modal Styles */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        .modal-content { background: white; border-radius: 16px; max-width: 960px; width: 100%; max-height: 90vh; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; background: white; z-index: 10; }
+        .modal-actions { display: flex; gap: 8px; align-items: center; }
+        .modal-close { background: none; border: 1px solid #E5E7EB; font-size: 16px; cursor: pointer; color: #6B7280; padding: 6px 10px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .modal-close:hover { background: #F3F4F6; }
+        .modal-body { padding: 0; height: 100%; overflow: hidden; }
+        .modal-iframe { width: 100%; height: calc(90vh - 64px); border: 0; }
+        .job-info-section { margin-bottom: 24px; }
+        .job-info-section h4 { font-size: 18px; margin-bottom: 12px; color: #1F2937; }
+        .job-info-section ul { padding-left: 20px; line-height: 1.8; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-badge { background: #7C3AED; color: white; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+        .skill-badge-secondary { background: #E9D5FF; color: #7C3AED; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+
+        /* Top Matches */
+        .match-card { border: 1px solid #E5E7EB; border-radius: 14px; padding: 16px; background: #FFFFFF; }
+        .match-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .match-title { font-weight: 600; color: #1F2937; }
+        .match-company { color: #6B7280; font-size: 14px; }
+        .score-chip { font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #EEF2FF; color: #4338CA; }
+        .score-bar { height: 8px; border-radius: 8px; background: #E5E7EB; overflow: hidden; margin-top: 8px; }
+        .score-fill { height: 100%; background: linear-gradient(90deg, #7C3AED, #A78BFA); width: 0%; transition: width .4s ease; }
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 
         .grid { display: grid; gap: 24px; }
         .grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -258,8 +326,17 @@
 </head>
 <body>
 <div id="root"></div>
+<<<<<<< HEAD
 <script type="text/babel">
     const { useState, useEffect } = React;
+=======
+<!-- Hidden offscreen node to render previewHtml for PDF export -->
+<div id="pdf-export-root" style="position: fixed; left: -99999px; top: -99999px;"></div>
+
+<script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+    const LS_KEY = 'calmsteps.session.v1';
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 
     const Icons = {
         home: '🏠',
@@ -277,9 +354,74 @@
         robot: '🤖',
         smile: '😊',
         target: '🎯',
+<<<<<<< HEAD
         footprints: '👣'
     };
 
+=======
+        footprints: '👣',
+        x: '✕',
+        star: '⭐',
+        rocket: '🚀'
+    };
+
+    const sanitize = (html) => {
+        try {
+            if (window.DOMPurify) {
+                return window.DOMPurify.sanitize(html, {
+                    ALLOWED_TAGS: ['html','head','meta','title','body','h1','h2','h3','p','ul','ol','li','strong','em','b','i','br','span','div'],
+                    ALLOWED_ATTR: ['style','class','charset']
+                });
+            }
+        } catch (_) {}
+        return html || '';
+    };
+
+    // Merge bullets & keywords into preview for a quick "see it now" experience
+    function buildPatchedPreview(baseHtml, improvedBullets = [], keywords = []) {
+        const html = baseHtml || '<html><body></body></html>';
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        const body = doc.body || doc.getElementsByTagName('body')[0];
+
+        // Improved bullets
+        const bullets = [];
+        (improvedBullets || []).forEach(section => {
+            (section.after || []).forEach(b => bullets.push(b));
+        });
+
+        if (bullets.length) {
+            const h2 = doc.createElement('h2');
+            h2.textContent = 'Recommended Bullet Improvements';
+            const ul = doc.createElement('ul');
+            bullets.forEach(b => {
+                const li = doc.createElement('li');
+                li.textContent = b;
+                ul.appendChild(li);
+            });
+            body.appendChild(h2);
+            body.appendChild(ul);
+        }
+
+        // Keywords
+        if (keywords.length) {
+            const h2 = doc.createElement('h2');
+            h2.textContent = 'Keywords to Mirror';
+            const ul = doc.createElement('ul');
+            keywords.forEach(k => {
+                const li = doc.createElement('li');
+                li.textContent = k;
+                ul.appendChild(li);
+            });
+            body.appendChild(h2);
+            body.appendChild(ul);
+        }
+
+        return sanitize(doc.documentElement.outerHTML);
+    }
+
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
     function App() {
         const [page, setPage] = useState('login');
         const [userData, setUserData] = useState({
@@ -288,6 +430,16 @@
             roles: [],
             resume: null
         });
+<<<<<<< HEAD
+=======
+        const [progress, setProgress] = useState({ 
+            resumesAnalyzed: 0, 
+            practiceSessions: 0, 
+            jobsApplied: 0 
+        });
+
+        const incrementProgress = (type) => setProgress(prev => ({ ...prev, [type]: prev[type] + 1 }));
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 
         const handleLogin = (email) => {
             // Extract first name from email (before @ symbol)
@@ -310,7 +462,11 @@
             return <OnboardingQuestions onComplete={handleOnboardingComplete} userData={userData} />;
         }
 
+<<<<<<< HEAD
         return <MainApp userData={userData} setUserData={setUserData} />;
+=======
+        return <MainApp userData={userData} setUserData={setUserData} progress={progress} incrementProgress={incrementProgress} />;
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
     }
 
     function LoginPage({ onLogin }) {
@@ -321,7 +477,11 @@
         const [currentFeature, setCurrentFeature] = useState(0);
 
         const features = [
+<<<<<<< HEAD
             { title: "Resume Optimization", description: "Get personalized resume feedback" },
+=======
+            { title: "Resume Optimization", description: "Get personalized resume feedback with AI-powered optimization" },
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
             { title: "Interview Practice", description: "Practice with AI-powered simulations" },
             { title: "Job Matching", description: "Find jobs that match your skills" },
             { title: "Career Support", description: "Ongoing support from EDITH" }
@@ -579,7 +739,11 @@
         );
     }
 
+<<<<<<< HEAD
     function MainApp({ userData, setUserData }) {
+=======
+    function MainApp({ userData, setUserData, progress, incrementProgress }) {
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
         const [currentPage, setCurrentPage] = useState('home');
 
         return (
@@ -627,20 +791,34 @@
                          onClick={() => setCurrentPage('games')}
                          title="Relaxing Games">🎮
                     </div>
+<<<<<<< HEAD
 
                     <div className={`sidebar-icon ${currentPage === 'profile' ? 'active' : ''}`}
                          onClick={() => setCurrentPage('profile')} title="Profile">👤
                     </div>
 
+=======
+                    <div className={`sidebar-icon ${currentPage === 'profile' ? 'active' : ''}`}
+                         onClick={() => setCurrentPage('profile')} title="Profile">👤
+                    </div>
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                 </div>
 
                 <div className="main-content">
                     {currentPage === 'home' && <HomePage onNavigate={setCurrentPage} userData={userData}/>}
+<<<<<<< HEAD
                     {currentPage === 'resume' && <ResumePage/>}
                     {currentPage === 'interview' && <InterviewPage />}
                     {currentPage === 'profile' && <ProfilePage userData={userData} setUserData={setUserData} />}
                     {currentPage === 'jobs' && <JobsPage />}
                     {currentPage === 'progress' && <ProgressPage />}
+=======
+                    {currentPage === 'resume' && <ResumePage incrementProgress={incrementProgress} />}
+                    {currentPage === 'interview' && <InterviewPage incrementProgress={incrementProgress} />}
+                    {currentPage === 'profile' && <ProfilePage userData={userData} setUserData={setUserData} />}
+                    {currentPage === 'jobs' && <JobsPage incrementProgress={incrementProgress} />}
+                    {currentPage === 'progress' && <ProgressPage progress={progress} />}
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                     {currentPage === 'games' && <GamesPage />}
                 </div>
             </>
@@ -648,6 +826,11 @@
     }
 
     function HomePage({ onNavigate, userData }) {
+<<<<<<< HEAD
+=======
+        const hasSaved = !!localStorage.getItem(LS_KEY);
+        
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
         return (
             <div className="container">
                 <div className="grid grid-2" style={{ gap: '30px' }}>
@@ -658,6 +841,23 @@
                             </h3>
                         </div>
 
+<<<<<<< HEAD
+=======
+                        {hasSaved && (
+                            <div className="card" style={{ background: '#FEF3C7', border: '2px solid #F59E0B' }}>
+                                <h3 style={{ fontSize: '18px', marginBottom: '12px', color: '#92400E' }}>
+                                    📋 Resume Session Saved
+                                </h3>
+                                <p style={{ color: '#78350F', marginBottom: '16px' }}>
+                                    You have a saved analysis session. Continue where you left off!
+                                </p>
+                                <button className="btn btn-primary" onClick={() => onNavigate('resume')} style={{ width: '100%', justifyContent: 'center' }}>
+                                    Resume Session ↩️
+                                </button>
+                            </div>
+                        )}
+
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                         <div className="card">
                             <div className="card-header">
                                 <div className="card-icon" style={{ background: '#E9D5FF', color: '#7C3AED' }}>📄</div>
@@ -702,10 +902,17 @@
                                 <div className="card-title">Get Job Matches</div>
                             </div>
                             <div className="card-description">
+<<<<<<< HEAD
                                 Upload your resume to unlock job recommendations
                             </div>
                             <button className="btn btn-primary" onClick={() => onNavigate('resume')} style={{ width: '100%', justifyContent: 'center' }}>
                                 ⬆ Upload Resume
+=======
+                                Browse curated job opportunities with advanced filtering
+                            </div>
+                            <button className="btn btn-primary" onClick={() => onNavigate('jobs')} style={{ width: '100%', justifyContent: 'center' }}>
+                                Browse Jobs
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                             </button>
                         </div>
                     </div>
@@ -714,6 +921,7 @@
         );
     }
 
+<<<<<<< HEAD
     function ResumePage() {
         const [resume, setResume] = useState(null);
         const [jobDescription, setJobDescription] = useState('');
@@ -725,6 +933,203 @@
         const analyzeResume = async () => {
             setIsAnalyzing(true);
             setAnalysisProgress(0);
+=======
+    function ResumePage({ incrementProgress }) {
+        const [step, setStep] = useState(1);
+        const [showRaw, setShowRaw] = useState(false);
+        const [resume, setResume] = useState(null);
+        const [jobDescription, setJobDescription] = useState('');
+        const [isAnalyzing, setIsAnalyzing] = useState(false);
+        const [analysisProgress, setAnalysisProgress] = useState(0);
+        const [analysisResults, setAnalysisResults] = useState(null);
+        const [error, setError] = useState(null);
+
+        // Optimize state
+        const [optimizing, setOptimizing] = useState(false);
+        const [optimizeError, setOptimizeError] = useState(null);
+        const [optimizeResult, setOptimizeResult] = useState(null);
+        const [currentPreviewHtml, setCurrentPreviewHtml] = useState(null);
+        const [selectedTemplate, setSelectedTemplate] = useState('classic');
+        const [templates, setTemplates] = useState(['classic','dynamic','impact','modern']);
+        const [showPreview, setShowPreview] = useState(false);
+
+        // Top matches state
+        const [topMatches, setTopMatches] = useState([]);
+        const [loadingTopMatches, setLoadingTopMatches] = useState(false);
+        const [topMatchesError, setTopMatchesError] = useState(null);
+
+        // Keyword chips from matches
+        const suggestedKeywords = useMemo(() => {
+            const set = new Set();
+            (topMatches || []).forEach(m => (m.missingSkills || []).forEach(s => set.add(s)));
+            return Array.from(set).slice(0, 20);
+        }, [topMatches]);
+        const [selectedKeywords, setSelectedKeywords] = useState(new Set());
+
+        const toggleKeyword = (k) => {
+            setSelectedKeywords(prev => {
+                const next = new Set(prev);
+                next.has(k) ? next.delete(k) : next.add(k);
+                return next;
+            });
+        };
+
+        const applyKeywordsToPreview = () => {
+            if (!optimizeResult) return;
+            const kw = Array.from(selectedKeywords);
+            const patched = buildPatchedPreview(optimizeResult.previewHtml, optimizeResult.improvedBullets, kw);
+            setCurrentPreviewHtml(patched);
+            setShowPreview(true);
+        };
+
+        const handleFileUpload = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                setResume(file);
+                setStep(2);
+                setError(null);
+                setOptimizeResult(null);
+                setOptimizeError(null);
+                setCurrentPreviewHtml(null);
+                setTopMatches([]);
+                setSelectedKeywords(new Set());
+            }
+        };
+
+        // Load templates from backend (graceful fallback)
+        useEffect(() => {
+            (async () => {
+                try {
+                    const res = await fetch('http://localhost:5050/api/optimize/templates');
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const ids = (data.templates || []).map(t => t.id);
+                    if (ids.length) setTemplates(ids);
+                } catch (_) {}
+            })();
+        }, []);
+
+        // Autosave / restore session
+        useEffect(() => {
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (raw) {
+                    const s = JSON.parse(raw);
+                    if (s.jobDescription) setJobDescription(s.jobDescription);
+                    if (s.selectedTemplate) setSelectedTemplate(s.selectedTemplate);
+                    if (s.analysisResults) { setAnalysisResults(s.analysisResults); setStep(3); }
+                    if (s.optimizeResult) {
+                        setOptimizeResult(s.optimizeResult);
+                        setCurrentPreviewHtml(sanitize(s.optimizeResult.previewHtml));
+                    }
+                    if (Array.isArray(s.topMatches)) setTopMatches(s.topMatches);
+                }
+            } catch (_) {}
+        }, []);
+
+        useEffect(() => {
+            try {
+                const snapshot = {
+                    analysisResults,
+                    optimizeResult,
+                    jobDescription,
+                    selectedTemplate,
+                    topMatches
+                };
+                localStorage.setItem(LS_KEY, JSON.stringify(snapshot));
+            } catch (_) {}
+        }, [analysisResults, optimizeResult, jobDescription, selectedTemplate, topMatches]);
+
+        async function fetchTopMatches(file) {
+            setLoadingTopMatches(true);
+            setTopMatchesError(null);
+            try {
+                const fd = new FormData();
+                fd.append('resume', file);
+                if (jobDescription) fd.append('jobDescription', jobDescription);
+                const res = await fetch('http://localhost:5050/api/top-matches?count=3', { method: 'POST', body: fd });
+                if (!res.ok) throw new Error(`Top-matches error: ${res.status}`);
+                const data = await res.json();
+                setTopMatches(Array.isArray(data.matches) ? data.matches : []);
+            } catch (e) {
+                console.error(e);
+                setTopMatchesError('Could not fetch top matches. Ensure the optimizer backend is running on :5050.');
+                setTopMatches([]);
+            } finally {
+                setLoadingTopMatches(false);
+            }
+        }
+
+        // Optimize with optional extra keywords
+        async function handleOptimize(openPreview = false, keywordsOverride = null) {
+            if (!resume) return;
+            if (optimizing) return; // debounce
+            setOptimizing(true);
+            setOptimizeError(null);
+            setOptimizeResult(null);
+            setCurrentPreviewHtml(null);
+            try {
+                const fd = new FormData();
+                fd.append('resume', resume);
+                const kw = keywordsOverride ? Array.from(keywordsOverride) : Array.from(selectedKeywords);
+                const jdAugmented = jobDescription + (kw.length ? `\n\nPriority keywords to mirror: ${kw.join(', ')}` : '');
+                if (jdAugmented) fd.append('jobDescription', jdAugmented);
+                fd.append('template', selectedTemplate);
+                const res = await fetch('http://localhost:5050/api/optimize', { method: 'POST', body: fd });
+                if (!res.ok) throw new Error(`Optimize error: ${res.status}`);
+                const data = await res.json();
+                setOptimizeResult(data);
+                const safePreview = sanitize(data.previewHtml || '<html><body><p>No preview</p></body></html>');
+                setCurrentPreviewHtml(safePreview);
+                if (openPreview) setShowPreview(true);
+                return data;
+            } catch (e) {
+                console.error(e);
+                setOptimizeError('Optimization failed. Confirm GROQ_API_KEY is set and the backend is running on :5050.');
+                return null;
+            } finally {
+                setOptimizing(false);
+            }
+        }
+
+        // Export helpers (use currentPreviewHtml to include patches)
+        function downloadHTML() {
+            if (!currentPreviewHtml) return;
+            const blob = new Blob([currentPreviewHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Optimized_Resume.html';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        function downloadDOCX() {
+            if (!currentPreviewHtml || !window.htmlDocx) return;
+            const blob = window.htmlDocx.asBlob(currentPreviewHtml);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Optimized_Resume.docx';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        async function downloadPDF() {
+            if (!currentPreviewHtml || !window.html2pdf) return;
+            const container = document.getElementById('pdf-export-root');
+            container.innerHTML = sanitize(currentPreviewHtml);
+            await new Promise(r => setTimeout(r, 50));
+            const opt = { margin: 0.5, filename: 'Optimized_Resume.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
+            await window.html2pdf().from(container).set(opt).save();
+            container.innerHTML = '';
+        }
+
+        const handleAnalyze = async () => {
+            if (!resume) return;
+            if (isAnalyzing) return;
+            setIsAnalyzing(true);
+            setAnalysisProgress(0);
+            setError(null);
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 
             // Simulate animation while backend processes
             const animationInterval = setInterval(() => {
@@ -735,17 +1140,25 @@
             }, 300);
 
             try {
+<<<<<<< HEAD
                 // Create FormData to send file to backend
+=======
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                 const formData = new FormData();
                 formData.append('resume', resume);
                 formData.append('jobDescription', jobDescription || '');
 
+<<<<<<< HEAD
                 // Call Python backend API
                 const response = await fetch('http://localhost:5050/api/analyze', {
                     method: 'POST',
                     body: formData
                 });
 
+=======
+                const response = await fetch('http://localhost:5050/api/analyze', { method: 'POST', body: formData });
+                
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                 clearInterval(animationInterval);
 
                 if (!response.ok) {
@@ -757,6 +1170,7 @@
                 setAnalysisProgress(100);
 
                 setTimeout(() => {
+<<<<<<< HEAD
                     setResults(results);
                     setIsAnalyzing(false);
                     setAnalysisComplete(true);
@@ -829,6 +1243,28 @@
                             </button>
                         </div>
                     ) : isAnalyzing ? (
+=======
+                    setAnalysisResults(results);
+                    setIsAnalyzing(false);
+                    setStep(3);
+                    incrementProgress('resumesAnalyzed');
+
+                    fetchTopMatches(resume);
+                }, 500);
+
+            } catch (err) {
+                clearInterval(animationInterval);
+                console.error('Analysis error:', err);
+                setError(err.message || 'Failed to analyze resume. Make sure the backend server is running on http://localhost:5050');
+                setIsAnalyzing(false);
+            }
+        };
+
+        if (isAnalyzing) {
+            return (
+                <div className="container">
+                    <div className="card">
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                         <div className="scanning-animation">
                             <div className="scan-line"></div>
                             <div className="particles">
@@ -912,6 +1348,7 @@
                                 </div>
                             </div>
                         </div>
+<<<<<<< HEAD
                     ) : (
                         <div>
                             {results ? (
@@ -1050,6 +1487,443 @@
                                     Analyze Another Resume
                                 </button>
                             </div>
+=======
+                    </div>
+                </div>
+            );
+        }
+
+        if (error) {
+            return (
+                <div className="container" style={{ maxWidth: '800px' }}>
+                    <div className="card">
+                        <h2 className="mb-30" style={{ color: '#EF4444' }}>❌ Analysis Failed</h2>
+                        <div className="card" style={{ background: '#FEE2E2', border: '2px solid #EF4444', padding: '20px' }}>
+                            <p style={{ marginBottom: '16px', color: '#991B1B' }}><strong>Error:</strong> {error}</p>
+                            <p style={{ color: '#6B7280', fontSize: '14px' }}>
+                                <strong>Troubleshooting:</strong><br/>
+                                1. Run backend: <code>python resume_analyzer_backend.py</code><br/>
+                                2. Check port 5050<br/>
+                                3. Ensure <code>GROQ_API_KEY</code> is set for optimization
+                            </p>
+                        </div>
+                        <div className="mt-30">
+                            <button className="btn btn-secondary" onClick={() => { setStep(1); setError(null); }}>
+                                Try Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // ======= Step 3: Results =======
+        if (step === 3 && analysisResults) {
+            const improvements = (analysisResults.improvements || []).map(item => (typeof item === 'string' ? { category: 'Suggestion', suggestion: item } : item));
+            const provider = analysisResults.llmProvider ? `${analysisResults.llmProvider}${analysisResults.model ? ` • ${analysisResults.model}` : ''}` : null;
+
+            return (
+                <div className="container">
+                    <div className="card">
+                        <div className="card" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', color: 'white', textAlign: 'center', padding: '40px' }}>
+                            <h2 style={{ fontSize: '32px', fontWeight: '700', marginBottom: '30px' }}>
+                                Resume Analysis Complete! 🎉
+                            </h2>
+
+                            <div style={{ width: '180px', height: '180px', margin: '0 auto 30px', position: 'relative' }}>
+                                <div style={{
+                                    width: '100%',
+                                    height: '100%',
+                                    borderRadius: '50%',
+                                    background: `conic-gradient(white ${analysisResults.overallScore * 3.6}deg, rgba(255,255,255,0.2) ${analysisResults.overallScore * 3.6}deg)`,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center'
+                                }}>
+                                    <div style={{
+                                        width: '140px',
+                                        height: '140px',
+                                        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                                        borderRadius: '50%',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    }}>
+                                        <div style={{ fontSize: '48px', fontWeight: '700' }}>{analysisResults.overallScore}</div>
+                                        <div style={{ fontSize: '14px', opacity: 0.9 }}>/100</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p style={{ fontSize: '16px', opacity: 0.95, marginBottom: '30px' }}>
+                                {analysisResults.summary}
+                            </p>
+                            {provider && <div style={{ fontSize: 13, opacity: 0.8 }}>Source: {provider}</div>}
+
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '15px', marginTop: '30px' }}>
+                                <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                    <div style={{ fontSize: '24px', marginBottom: '8px' }}>📄</div>
+                                    <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{analysisResults.metrics.formatting}</div>
+                                    <div style={{ fontSize: '13px', opacity: 0.9 }}>Formatting</div>
+                                </div>
+                                <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                    <div style={{ fontSize: '24px', marginBottom: '8px' }}>🎯</div>
+                                    <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{analysisResults.metrics.keywords}</div>
+                                    <div style={{ fontSize: '13px', opacity: 0.9 }}>Keywords</div>
+                                </div>
+                                <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                    <div style={{ fontSize: '24px', marginBottom: '8px' }}>⭐</div>
+                                    <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{analysisResults.metrics.experience}</div>
+                                    <div style={{ fontSize: '13px', opacity: 0.9 }}>Experience</div>
+                                </div>
+                                <div style={{ background: 'rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px' }}>
+                                    <div style={{ fontSize: '24px', marginBottom: '8px' }}>✓</div>
+                                    <div style={{ fontSize: '28px', fontWeight: '700', marginBottom: '4px' }}>{analysisResults.metrics.atsCompatibility}</div>
+                                    <div style={{ fontSize: '13px', opacity: 0.9 }}>ATS Score</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Top 3 Job Matches */}
+                        <div className="card mb-20" style={{ background: '#F9FAFB' }}>
+                            <div className="flex-between mb-10">
+                                <h3>Top 3 Job Matches</h3>
+                                <button className="btn btn-secondary btn-small" onClick={() => resume ? fetchTopMatches(resume) : null} disabled={loadingTopMatches || !resume}>
+                                    {loadingTopMatches ? 'Refreshing…' : 'Refresh'}
+                                </button>
+                            </div>
+
+                            {loadingTopMatches && (
+                                <div className="loading-container" style={{ padding: '20px' }}>
+                                    <div className="loading-spinner" style={{ width: 40, height: 40 }}></div>
+                                    <div className="loading-subtext">Finding your best matches…</div>
+                                </div>
+                            )}
+
+                            {!loadingTopMatches && topMatchesError && (
+                                <div className="card" style={{ background: '#FEF3C7', border: '1px solid #F59E0B' }}>
+                                    <div style={{ color: '#92400E' }}>{topMatchesError}</div>
+                                    <div style={{ color: '#6B7280', fontSize: 12, marginTop: 6 }}>
+                                        Tip: Also ensure the Jobs API is running on <code>http://localhost:5051</code>.
+                                    </div>
+                                </div>
+                            )}
+
+                            {!loadingTopMatches && !topMatchesError && (
+                                topMatches.length === 0 ? (
+                                    <div style={{ color: '#6B7280' }}>No matches returned yet.</div>
+                                ) : (
+                                    <>
+                                        <div className="grid grid-3">
+                                            {topMatches.slice(0, 3).map((m, idx) => (
+                                                <div key={idx} className="match-card">
+                                                    <div className="match-header">
+                                                        <div>
+                                                            <div className="match-title">{m?.job?.title || 'Role'}</div>
+                                                            <div className="match-company">{m?.job?.company || 'Company'} • {m?.job?.location || 'Location'}</div>
+                                                        </div>
+                                                        <div className="score-chip">{Math.round(m?.score ?? 0)}%</div>
+                                                    </div>
+                                                    <div className="score-bar"><div className="score-fill" style={{ width: `${Math.round(m?.score ?? 0)}%` }}></div></div>
+                                                    <div style={{ marginTop: 10, color: '#6B7280', fontSize: 13 }}>
+                                                        {m?.job?.remote ? '🏠 Remote' : '🏢 On-site'} • {m?.job?.salary || 'Salary N/A'}
+                                                    </div>
+                                                    <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                                                        {(m?.missingSkills || []).slice(0, 3).map(s => <span key={s} className="skill-tag">{s}</span>)}
+                                                    </div>
+                                                    <div style={{ marginTop: 12, display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                                                        <button className="btn btn-secondary btn-small" onClick={() => setShowPreview(true)} disabled={!optimizeResult}>Improve Resume</button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/* Keyword chips */}
+                                        {suggestedKeywords.length > 0 && (
+                                            <div className="card" style={{ marginTop: 16, background:'#F8FAFF', border:'1px solid #E5E7EB' }}>
+                                                <div className="flex-between mb-10">
+                                                    <div>
+                                                        <strong>Keywords to mirror from matches:</strong>
+                                                        <span style={{ color:'#6B7280', marginLeft:8, fontSize:12 }}>
+                                                            click to select • used to bias optimization and patch preview
+                                                        </span>
+                                                    </div>
+                                                    <div style={{ display:'flex', gap:8 }}>
+                                                        <button className="btn btn-secondary btn-small" onClick={applyKeywordsToPreview} disabled={!optimizeResult}>
+                                                            Apply to Preview
+                                                        </button>
+                                                        <button className="btn btn-primary btn-small" onClick={() => handleOptimize(true, selectedKeywords)} disabled={!resume || optimizing}>
+                                                            {optimizing ? 'Re-optimizing…' : 'Re-optimize with Keywords'}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
+                                                    {suggestedKeywords.map(k => {
+                                                        const sel = selectedKeywords.has(k);
+                                                        return (
+                                                            <span key={k}
+                                                                  className={`skill-tag ${sel ? 'selected' : ''}`}
+                                                                  onClick={() => toggleKeyword(k)}>
+                                                                {sel ? '✔︎ ' : ''}{k}
+                                                            </span>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </>
+                                )
+                            )}
+                        </div>
+
+                        {/* Optimize panel */}
+                        <div className="card mb-20" style={{ background: '#EEF2FF', border: '1px solid #C7D2FE' }}>
+                            <div className="flex-between mb-10">
+                                <h3>Optimize with Groq</h3>
+                                <span style={{ color: '#6B7280', fontSize: 13 }}>
+                                    Requires <code>GROQ_API_KEY</code>
+                                </span>
+                            </div>
+                            <div className="opt-row" style={{ display:'flex', gap:12, alignItems:'center', flexWrap:'wrap' }}>
+                                <label className="input-label" style={{ marginBottom: 0 }}>Template</label>
+                                <select className="input-field" style={{ maxWidth: 240 }} value={selectedTemplate} onChange={(e) => setSelectedTemplate(e.target.value)}>
+                                    {templates.map(t => <option key={t} value={t}>{t[0].toUpperCase()+t.slice(1)}</option>)}
+                                </select>
+                                <button className="btn btn-primary" onClick={() => handleOptimize(true)} disabled={optimizing || !resume}>
+                                    {optimizing ? 'Optimizing…' : 'Optimize & Preview'}
+                                </button>
+                            </div>
+                            {optimizeError && (
+                                <div className="card" style={{ background: '#FEE2E2', border: '1px solid #EF4444', marginTop: 12 }}>
+                                    <div style={{ color: '#991B1B' }}>{optimizeError}</div>
+                                </div>
+                            )}
+                            {optimizeResult && (
+                                <div style={{ color:'#6B7280', fontSize:12, marginTop:8 }}>
+                                    {optimizeResult.llmProvider ? `LLM: ${optimizeResult.llmProvider}${optimizeResult.model ? ' • ' + optimizeResult.model : ''}` : null}
+                                    {optimizeResult.templateUsed ? ` • Template: ${optimizeResult.templateUsed}` : null}
+                                    {typeof optimizeResult.matchScore === 'number' ? ` • MatchScore: ${optimizeResult.matchScore}` : null}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="card mt-20">
+                            <h3 style={{ fontSize: '20px', fontWeight: '700', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                ⭐ Your Strengths
+                            </h3>
+                            {analysisResults.strengths.map((strength, index) => (
+                                <div key={index} style={{
+                                    display: 'flex',
+                                    gap: '12px',
+                                    padding: '15px',
+                                    background: '#D1FAE5',
+                                    borderRadius: '10px',
+                                    marginBottom: '10px',
+                                    borderLeft: '4px solid #10B981'
+                                }}>
+                                    <div style={{ fontSize: '20px' }}>✓</div>
+                                    <div style={{ flex: 1, fontWeight: '500' }}>{strength}</div>
+                                </div>
+                            ))}
+
+                            <h3 style={{ fontSize: '20px', fontWeight: '700', marginTop: '30px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                💡 Recommendations for Improvement
+                            </h3>
+                            {improvements.map((item, index) => (
+                                <div key={index} style={{
+                                    padding: '20px',
+                                    background: '#F8F9FA',
+                                    borderRadius: '12px',
+                                    marginBottom: '15px',
+                                    borderLeft: '4px solid #7C3AED'
+                                }}>
+                                    <div style={{ fontWeight: '600', color: '#7C3AED', marginBottom: '8px', fontSize: '15px' }}>
+                                        {item.category}
+                                    </div>
+                                    <div style={{ marginBottom: '10px', color: '#6B7280', fontSize: '14px' }}>
+                                        {item.issue || item.suggestion}
+                                    </div>
+                                    {item.issue && item.suggestion && (
+                                        <div style={{
+                                            fontSize: '14px',
+                                            background: 'white',
+                                            padding: '12px',
+                                            borderRadius: '8px',
+                                            borderLeft: '3px solid #7C3AED'
+                                        }}>
+                                            <strong>💡 Suggestion:</strong> {item.suggestion}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="card mb-20" style={{ background: '#F3F4F6' }}>
+                            <button className="btn btn-secondary" onClick={() => setShowRaw(!showRaw)}>
+                                {showRaw ? 'Hide Raw JSON' : 'View Raw JSON'} 🔍
+                            </button>
+                            {showRaw && (
+                                <pre style={{ marginTop: '12px', background: '#111827', color: '#E5E7EB', padding: '16px', borderRadius: '12px', fontSize: '12px', overflowX: 'auto' }}>
+{JSON.stringify(analysisResults, null, 2)}
+                                </pre>
+                            )}
+                        </div>
+
+                        <div className="flex-between">
+                            <button className="btn btn-secondary" onClick={() => {
+                                setStep(1);
+                                setAnalysisResults(null);
+                                setOptimizeResult(null);
+                                setCurrentPreviewHtml(null);
+                                setTopMatches([]);
+                                setSelectedKeywords(new Set());
+                                localStorage.removeItem(LS_KEY);
+                            }}>
+                                Analyze Another Resume
+                            </button>
+                            <div style={{ color: '#6B7280', fontSize: '14px' }}>
+                                Results are saved to your browser (local only).
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Preview Modal */}
+                    {showPreview && (currentPreviewHtml || optimizeResult) && (
+                        <div className="modal-overlay" onClick={() => setShowPreview(false)}>
+                            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                                <div className="modal-header">
+                                    <h3>Optimization Preview — {selectedTemplate.toUpperCase()}</h3>
+                                    <div className="modal-actions">
+                                        <button className="btn btn-secondary btn-small" onClick={() => {
+                                            if (!optimizeResult) return;
+                                            const patched = buildPatchedPreview(optimizeResult.previewHtml, optimizeResult.improvedBullets, Array.from(selectedKeywords));
+                                            setCurrentPreviewHtml(patched);
+                                        }}>Insert Bullets</button>
+                                        <button className="btn btn-secondary btn-small" onClick={downloadHTML}>Download HTML</button>
+                                        <button className="btn btn-secondary btn-small" onClick={downloadDOCX}>Download DOCX</button>
+                                        <button className="btn btn-primary btn-small" onClick={downloadPDF}>Download PDF</button>
+                                        <button className="modal-close" onClick={() => setShowPreview(false)}>{Icons.x}</button>
+                                    </div>
+                                </div>
+                                <div className="modal-body">
+                                    <iframe className="modal-iframe" title="preview" srcDoc={currentPreviewHtml || sanitize(optimizeResult?.previewHtml) || '<html><body><p>No preview</p></body></html>'} />
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // ======= Step 2: Uploaded; show JD and Quick Optimize =======
+        if (step === 2) {
+            return (
+                <div className="container" style={{ maxWidth: '800px' }}>
+                    <div className="card">
+                        <h2 className="mb-20">Resume Uploaded Successfully! {Icons.check}</h2>
+                        <p className="card-description mb-30">File: <strong>{resume?.name}</strong></p>
+
+                        <div className="input-group">
+                            <label className="input-label">Job Description (Optional but Recommended)</label>
+                            <textarea className="input-field textarea-field" placeholder="Paste the job description here for tailored analysis..." value={jobDescription} onChange={(e) => setJobDescription(e.target.value)} />
+                            <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>
+                                💡 Adding a job description helps us provide more accurate matching scores
+                            </div>
+                        </div>
+
+                        {/* Quick Optimize (pre-analysis) */}
+                        <div className="card mb-20" style={{ background: '#EEF2FF', border: '1px solid #C7D2FE' }}>
+                            <div className="flex-between mb-10">
+                                <h3>Quick Optimize with Groq (pre-analysis)</h3>
+                                <span style={{ color: '#6B7280', fontSize: 13 }}>
+                                    Requires <code>GROQ_API_KEY</code>
+                                </span>
+                            </div>
+
+                            <div className="opt-row" style={{ display:'flex', gap:12, alignItems:'center', flexWrap:'wrap' }}>
+                                <label className="input-label" style={{ marginBottom: 0 }}>Template</label>
+                                <select className="input-field" style={{ maxWidth: 240 }} value={selectedTemplate} onChange={(e) => setSelectedTemplate(e.target.value)}>
+                                    {templates.map(t => <option key={t} value={t}>{t[0].toUpperCase()+t.slice(1)}</option>)}
+                                </select>
+
+                                <button className="btn btn-primary" onClick={() => handleOptimize(true)} disabled={optimizing || !resume}>
+                                    {optimizing ? 'Optimizing…' : 'Quick Optimize (Groq)'}
+                                </button>
+                            </div>
+
+                            {optimizeError && (
+                                <div className="card" style={{ background: '#FEE2E2', border: '1px solid #EF4444', marginTop: 12 }}>
+                                    <div style={{ color: '#991B1B' }}>{optimizeError}</div>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="flex-between mt-30">
+                            <button className="btn btn-secondary" onClick={() => setStep(1)} disabled={isAnalyzing || optimizing}>{Icons.x} Cancel</button>
+                            <button className="btn btn-primary" onClick={handleAnalyze} disabled={!resume || isAnalyzing || optimizing}>
+                                {isAnalyzing ? 'Analyzing…' : <>Analyze Resume {Icons.rocket}</>}
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Preview Modal (accessible here too) */}
+                    {showPreview && (currentPreviewHtml || optimizeResult) && (
+                        <div className="modal-overlay" onClick={() => setShowPreview(false)}>
+                            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                                <div className="modal-header">
+                                    <h3>Optimization Preview — {selectedTemplate.toUpperCase()}</h3>
+                                    <div className="modal-actions">
+                                        <button className="btn btn-secondary btn-small" onClick={() => {
+                                            if (!optimizeResult) return;
+                                            const patched = buildPatchedPreview(optimizeResult.previewHtml, optimizeResult.improvedBullets, Array.from(selectedKeywords));
+                                            setCurrentPreviewHtml(patched);
+                                        }}>Insert Bullets</button>
+                                        <button className="btn btn-secondary btn-small" onClick={downloadHTML}>Download HTML</button>
+                                        <button className="btn btn-secondary btn-small" onClick={downloadDOCX}>Download DOCX</button>
+                                        <button className="btn btn-primary btn-small" onClick={downloadPDF}>Download PDF</button>
+                                        <button className="modal-close" onClick={() => setShowPreview(false)}>{Icons.x}</button>
+                                    </div>
+                                </div>
+                                <div className="modal-body">
+                                    <iframe className="modal-iframe" title="preview" srcDoc={currentPreviewHtml || sanitize(optimizeResult?.previewHtml) || '<html><body><p>No preview</p></body></html>'} />
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // ======= Step 1: Upload =======
+        const hasSaved = !!localStorage.getItem(LS_KEY);
+        return (
+            <div className="container" style={{ maxWidth: '800px' }}>
+                <div className="card">
+                    <h2 className="mb-30 text-center">Upload Your Resume</h2>
+                    <label className="file-upload-area" htmlFor="resume-upload">
+                        <div className="file-upload-icon">{Icons.upload}</div>
+                        <div className="file-upload-text">Click to upload or drag and drop</div>
+                        <div className="file-upload-hint">PDF, DOC, DOCX or TXT (Max 10MB)</div>
+                    </label>
+                    <input id="resume-upload" type="file" accept=".pdf,.doc,.docx,.txt" style={{ display: 'none' }} onChange={handleFileUpload} />
+                    {hasSaved && (
+                        <div className="text-center mt-20">
+                            <button className="btn btn-secondary" onClick={() => {
+                                const raw = localStorage.getItem(LS_KEY);
+                                if (!raw) return;
+                                try {
+                                    const s = JSON.parse(raw);
+                                    if (s.analysisResults) { setAnalysisResults(s.analysisResults); setStep(3); }
+                                    if (s.optimizeResult) { setOptimizeResult(s.optimizeResult); setCurrentPreviewHtml(sanitize(s.optimizeResult.previewHtml)); }
+                                    if (s.jobDescription) setJobDescription(s.jobDescription);
+                                    if (s.selectedTemplate) setSelectedTemplate(s.selectedTemplate);
+                                    if (Array.isArray(s.topMatches)) setTopMatches(s.topMatches);
+                                } catch (_) {}
+                            }}>
+                                Restore Last Session ↩️
+                            </button>
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                         </div>
                     )}
                 </div>
@@ -1057,6 +1931,7 @@
         );
     }
 
+<<<<<<< HEAD
     function InterviewPage() {
         return (
             <div className="container">
@@ -1070,6 +1945,307 @@
                                 The D-ID AI avatar will be embedded here. Use the embed code from d-id.com to integrate the interactive AI interview coach.
                             </p>
                         </div>
+=======
+    function JobsPage({ incrementProgress }) {
+        const [jobs, setJobs] = useState([]);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState(null);
+        const [filters, setFilters] = useState({ search: '', field: 'all', experience: 'all', degree: 'all', remote: 'all' });
+        const [selectedJob, setSelectedJob] = useState(null);
+        const [appliedJobs, setAppliedJobs] = useState(new Set());
+
+        useEffect(() => { fetchJobs(); }, [filters]);
+
+        const fetchJobs = async () => {
+            setLoading(true); setError(null);
+            try {
+                const params = new URLSearchParams();
+                if (filters.search) params.append('search', filters.search);
+                if (filters.field !== 'all') params.append('field', filters.field);
+                if (filters.experience !== 'all') params.append('experience', filters.experience);
+                if (filters.degree !== 'all') params.append('degree', filters.degree);
+                if (filters.remote !== 'all') params.append('remote', filters.remote);
+
+                const response = await fetch(`http://localhost:5051/api/jobs?${params}`);
+                if (!response.ok) throw new Error('Failed to fetch jobs');
+
+                const data = await response.json();
+                setJobs(data.jobs || []);
+            } catch (err) {
+                console.error('Error fetching jobs:', err);
+                setError('Failed to load jobs. Make sure the Jobs API is running on http://localhost:5051');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        const handleApply = (jobId) => {
+            if (!appliedJobs.has(jobId)) {
+                setAppliedJobs(new Set([...appliedJobs, jobId]));
+                incrementProgress('jobsApplied');
+                alert('Application submitted successfully! 🎉');
+            }
+        };
+
+        if (error) {
+            return (
+                <div className="container">
+                    <div className="card">
+                        <h2 className="mb-20" style={{ color: '#EF4444' }}>❌ Failed to Load Jobs</h2>
+                        <div className="card" style={{ background: '#FEE2E2', border: '2px solid #EF4444', padding: '20px' }}>
+                            <p style={{ marginBottom: '16px', color: '#991B1B' }}><strong>Error:</strong> {error}</p>
+                            <p style={{ color: '#6B7280', fontSize: '14px' }}>
+                                <strong>Troubleshooting:</strong><br/>
+                                1. Make sure the Jobs API is running: <code>python jobs_api.py</code><br/>
+                                2. Check that it's running on port 5051<br/>
+                                3. Test the API: <code>http://localhost:5051/api/jobs/health</code>
+                            </p>
+                        </div>
+                        <div className="mt-20">
+                            <button className="btn btn-primary" onClick={fetchJobs}>Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        return (
+            <div className="container">
+                <div className="card mb-30">
+                    <h2 className="mb-20">Browse Jobs</h2>
+                    <p className="card-description mb-20">Explore job opportunities with advanced filtering</p>
+
+                    <input type="text" className="search-box" placeholder="🔍 Search jobs by title, company, or skills..." value={filters.search} onChange={(e) => setFilters({...filters, search: e.target.value})} />
+
+                    <div className="filters-grid">
+                        <select value={filters.field} onChange={(e) => setFilters({...filters, field: e.target.value})}>
+                            <option value="all">All Fields</option>
+                            <option value="STEM">STEM</option>
+                            <option value="Business">Business</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Arts">Arts</option>
+                        </select>
+                        <select value={filters.experience} onChange={(e) => setFilters({...filters, experience: e.target.value})}>
+                            <option value="all">All Experience Levels</option>
+                            <option value="Entry Level">Entry Level</option>
+                            <option value="Entry-Mid Level">Entry-Mid Level</option>
+                            <option value="Mid Level">Mid Level</option>
+                            <option value="Mid-Senior Level">Mid-Senior Level</option>
+                            <option value="Senior Level">Senior Level</option>
+                            <option value="Executive">Executive</option>
+                        </select>
+                        <select value={filters.degree} onChange={(e) => setFilters({...filters, degree: e.target.value})}>
+                            <option value="all">Any Degree</option>
+                            <option value="Bachelor's">Bachelor's Degree</option>
+                            <option value="Master's">Master's Degree</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                        <select value={filters.remote} onChange={(e) => setFilters({...filters, remote: e.target.value})}>
+                            <option value="all">On-site or Remote</option>
+                            <option value="true">Remote Only</option>
+                            <option value="false">On-site Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                {loading ? (
+                    <div className="card">
+                        <div className="loading-container">
+                            <div className="loading-spinner"></div>
+                            <div className="loading-text">Loading jobs...</div>
+                        </div>
+                    </div>
+                ) : (
+                    <>
+                        <div className="jobs-count">Showing {jobs.length} job{jobs.length !== 1 ? 's' : ''}</div>
+                        {jobs.length === 0 ? (
+                            <div className="card text-center">
+                                <div style={{ fontSize: '48px', marginBottom: '16px' }}>🔍</div>
+                                <h3 className="mb-20">No jobs found</h3>
+                                <p style={{ color: '#6B7280' }}>Try adjusting your filters or search term</p>
+                            </div>
+                        ) : (
+                            jobs.map(job => (
+                                <JobCard key={job.id} job={job} onApply={() => handleApply(job.id)} onViewDetails={() => setSelectedJob(job)} isApplied={appliedJobs.has(job.id)} />
+                            ))
+                        )}
+                    </>
+                )}
+
+                {selectedJob && (
+                    <JobDetailsModal job={selectedJob} onClose={() => setSelectedJob(null)} onApply={() => { handleApply(selectedJob.id); setSelectedJob(null); }} isApplied={appliedJobs.has(selectedJob.id)} />
+                )}
+            </div>
+        );
+    }
+
+    function JobCard({ job, onApply, onViewDetails, isApplied }) {
+        return (
+            <div className="job-card">
+                <div className="job-card-header">
+                    <div>
+                        <h3>{job.title}</h3>
+                        <div className="job-meta">
+                            <span>{job.company}</span><span>•</span>
+                            <span>{job.location}</span><span>•</span>
+                            <span>{job.remote ? '🏠 Remote' : '🏢 On-site'}</span>
+                        </div>
+                    </div>
+                    <div className="job-salary">{job.salary}</div>
+                </div>
+                <div className="job-details"><p>{job.description}</p></div>
+                <div className="job-tags">
+                    <span className="tag tag-purple">{job.experience_level}</span>
+                    <span className="tag tag-purple">{job.degree_required}</span>
+                    <span className="tag tag-purple">{job.field}</span>
+                    <span className="tag tag-purple">{job.type}</span>
+                </div>
+                <div className="job-skills">
+                    <strong>Required Skills:</strong>
+                    {job.required_skills.slice(0, 5).map(skill => (<span key={skill} className="skill-tag">{skill}</span>))}
+                    {job.required_skills.length > 5 && (<span className="skill-tag">+{job.required_skills.length - 5} more</span>)}
+                </div>
+                <div className="job-actions">
+                    <button className="btn btn-secondary btn-small" onClick={onViewDetails}>View Details</button>
+                    <button className={`btn btn-small ${isApplied ? 'btn-success' : 'btn-primary'}`} onClick={onApply} disabled={isApplied}>
+                        {isApplied ? `${Icons.check} Applied` : 'Apply Now'}
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    function JobDetailsModal({ job, onClose, onApply, isApplied }) {
+        return (
+            <div className="modal-overlay" onClick={onClose}>
+                <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                    <div className="modal-header">
+                        <h2>{job.title}</h2>
+                        <div className="modal-actions">
+                            <button className="modal-close" onClick={onClose}>{Icons.x}</button>
+                        </div>
+                    </div>
+                    <div className="modal-body" style={{ padding: 24, overflowY:'auto' }}>
+                        <div className="job-info-section">
+                            <h3>{job.company}</h3>
+                            <div style={{ color: '#6B7280', marginBottom: '8px' }}>{job.location} • {job.type} • {job.remote ? 'Remote' : 'On-site'}</div>
+                            <div style={{ fontSize: '20px', fontWeight: '600', color: '#10B981' }}>{job.salary}</div>
+                        </div>
+                        <div className="job-info-section">
+                            <h4>About the Role</h4>
+                            <p>{job.description}</p>
+                        </div>
+                        <div className="job-info-section">
+                            <h4>Responsibilities</h4>
+                            <ul>{job.responsibilities.map((resp, i) => (<li key={i}>{resp}</li>))}</ul>
+                        </div>
+                        <div className="job-info-section">
+                            <h4>Required Skills</h4>
+                            <div className="skills-list">{job.required_skills.map(skill => (<span key={skill} className="skill-badge">{skill}</span>))}</div>
+                        </div>
+                        <div className="job-info-section">
+                            <h4>Preferred Skills</h4>
+                            <div className="skills-list">{job.preferred_skills.map(skill => (<span key={skill} className="skill-badge-secondary">{skill}</span>))}</div>
+                        </div>
+                        <div className="job-info-section">
+                            <h4>Requirements</h4>
+                            <ul>
+                                <li><strong>Education:</strong> {job.education}</li>
+                                <li><strong>Experience:</strong> {job.experience_years} years</li>
+                                <li><strong>Level:</strong> {job.experience_level}</li>
+                                <li><strong>Work Type:</strong> {job.remote ? 'Remote' : 'On-site'}</li>
+                            </ul>
+                        </div>
+                        <div style={{ fontSize: '13px', color: '#6B7280' }}>Posted: {new Date(job.posted_date).toLocaleDateString()}</div>
+                    </div>
+                    <div className="modal-header" style={{ borderTop: '1px solid #E5E7EB', borderBottom: 'none' }}>
+                        <div></div>
+                        <div className="modal-actions">
+                            <button className={`btn ${isApplied ? 'btn-success' : 'btn-primary'}`} onClick={onApply} disabled={isApplied}>
+                                {isApplied ? `${Icons.check} Already Applied` : 'Apply for this Position'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    function InterviewPage({ incrementProgress }) {
+        const [hasStarted, setHasStarted] = useState(false);
+        const [currentQuestion, setCurrentQuestion] = useState(0);
+        const [isListening, setIsListening] = useState(false);
+
+        const questions = [
+            "Tell me about yourself.",
+            "What are your greatest strengths?",
+            "Why do you want to work here?",
+            "Where do you see yourself in 5 years?",
+            "Tell me about a challenging project you worked on."
+        ];
+
+        const handleFinish = () => {
+            incrementProgress('practiceSessions');
+            alert('Practice session complete! Great job! 🎉');
+            setHasStarted(false);
+            setCurrentQuestion(0);
+        };
+
+        if (!hasStarted) {
+            return (
+                <div className="container" style={{ maxWidth: '800px' }}>
+                    <div className="card text-center">
+                        <div className="ai-character">{Icons.microphone}</div>
+                        <h2 className="mb-20">AI Interview Practice</h2>
+                        <p className="card-description mb-30">Practice common interview questions and get instant feedback on your responses.</p>
+                        <div className="card mb-30" style={{ background: '#E9D5FF', textAlign: 'left' }}>
+                            <h3 className="mb-20">What to expect:</h3>
+                            <ul style={{ paddingLeft: '20px', lineHeight: '2' }}>
+                                <li>5 common interview questions</li>
+                                <li>Practice at your own pace</li>
+                                <li>Build confidence for real interviews</li>
+                                <li>Track your progress</li>
+                            </ul>
+                        </div>
+                        <button className="btn btn-primary" onClick={() => setHasStarted(true)}>Start Practice Session {Icons.rocket}</button>
+                    </div>
+                </div>
+            );
+        }
+
+        return (
+            <div className="container" style={{ maxWidth: '800px' }}>
+                <div className="card">
+                    <div className="flex-between mb-30">
+                        <h2>Question {currentQuestion + 1} of {questions.length}</h2>
+                        <button className="btn btn-secondary" onClick={() => setHasStarted(false)}>End Session</button>
+                    </div>
+                    <div className="progress-bar mb-20"><div className="progress-fill" style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}></div></div>
+                    <div className="card text-center mb-30" style={{ background: '#F0FDF4', border: '2px solid #10B981' }}>
+                        <div style={{ fontSize: '24px', fontWeight: '600', color: '#1F2937', padding: '20px' }}>{questions[currentQuestion]}</div>
+                    </div>
+                    <div className="text-center mb-30">
+                        <button className={`btn ${isListening ? 'btn-success' : 'btn-primary'}`} style={{ fontSize: '18px', padding: '20px 40px' }} onClick={() => setIsListening(!isListening)}>
+                            {isListening ? '⏸️ Stop Recording' : '🎤 Start Recording'}
+                        </button>
+                    </div>
+                    {isListening && (
+                        <div className="card" style={{ background: '#FEF3C7' }}>
+                            <div className="text-center">
+                                <div style={{ fontSize: '48px', marginBottom: '12px' }}>🎙️</div>
+                                <div style={{ fontWeight: '600', marginBottom: '8px' }}>Listening...</div>
+                                <div style={{ color: '#6B7280', fontSize: '14px' }}>Speak clearly and take your time</div>
+                            </div>
+                        </div>
+                    )}
+                    <div className="flex-between mt-30">
+                        <button className="btn btn-secondary" onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))} disabled={currentQuestion === 0}>Previous</button>
+                        <button className="btn btn-primary" onClick={() => {
+                            if (currentQuestion < questions.length - 1) { setCurrentQuestion(currentQuestion + 1); setIsListening(false); }
+                            else handleFinish();
+                        }}>{currentQuestion === questions.length - 1 ? 'Finish' : 'Next'}</button>
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                     </div>
                 </div>
             </div>
@@ -1158,6 +2334,7 @@
         );
     }
 
+<<<<<<< HEAD
     function JobsPage() {
         return (
             <div className="container">
@@ -1188,13 +2365,68 @@
                         <div className="card" style={{ background: '#FEF3C7' }}>
                             <div style={{ fontSize: '40px', marginBottom: '12px' }}>💼</div>
                             <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>0</div>
+=======
+    function ProgressPage({ progress }) {
+        return (
+            <div className="container">
+                <div className="card mb-30">
+                    <h2 className="mb-20">Progress Hub</h2>
+                    <p style={{ color: '#6B7280', marginBottom: '30px' }}>Track your career development journey and achievements!</p>
+                    <div className="grid grid-3">
+                        <div className="card" style={{ background: '#E9D5FF', textAlign: 'center' }}>
+                            <div style={{ fontSize: '40px', marginBottom: '12px' }}>📄</div>
+                            <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>{progress.resumesAnalyzed}</div>
+                            <div style={{ color: '#6B7280' }}>Resumes Analyzed</div>
+                        </div>
+                        <div className="card" style={{ background: '#D1FAE5', textAlign: 'center' }}>
+                            <div style={{ fontSize: '40px', marginBottom: '12px' }}>🎤</div>
+                            <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>{progress.practiceSessions}</div>
+                            <div style={{ color: '#6B7280' }}>Practice Sessions</div>
+                        </div>
+                        <div className="card" style={{ background: '#FEF3C7', textAlign: 'center' }}>
+                            <div style={{ fontSize: '40px', marginBottom: '12px' }}>💼</div>
+                            <div style={{ fontSize: '32px', fontWeight: '700', marginBottom: '4px' }}>{progress.jobsApplied}</div>
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
                             <div style={{ color: '#6B7280' }}>Jobs Applied</div>
+                        </div>
+                    </div>
+                </div>
+<<<<<<< HEAD
+            </div>
+        );
+    }
+=======
+
+                <div className="card">
+                    <h3 className="mb-20">Your Achievements</h3>
+                    <div className="grid grid-2">
+                        <div className="card" style={{ background: progress.resumesAnalyzed >= 1 ? '#D1FAE5' : '#F3F4F6', border: progress.resumesAnalyzed >= 1 ? '2px solid #10B981' : '2px solid #E5E7EB', textAlign: 'center' }}>
+                            <div style={{ fontSize: '32px', marginBottom: '12px' }}>{progress.resumesAnalyzed >= 1 ? '🏆' : '🔒'}</div>
+                            <div style={{ fontWeight: '600', marginBottom: '4px' }}>First Steps</div>
+                            <div style={{ fontSize: '14px', color: '#6B7280' }}>Analyze your first resume</div>
+                        </div>
+                        <div className="card" style={{ background: progress.practiceSessions >= 5 ? '#D1FAE5' : '#F3F4F6', border: progress.practiceSessions >= 5 ? '2px solid #10B981' : '2px solid #E5E7EB', textAlign: 'center' }}>
+                            <div style={{ fontSize: '32px', marginBottom: '12px' }}>{progress.practiceSessions >= 5 ? '🏆' : '🔒'}</div>
+                            <div style={{ fontWeight: '600', marginBottom: '4px' }}>Practice Makes Perfect</div>
+                            <div style={{ fontSize: '14px', color: '#6B7280' }}>Complete 5 practice sessions</div>
+                        </div>
+                        <div className="card" style={{ background: progress.jobsApplied >= 10 ? '#D1FAE5' : '#F3F4F6', border: progress.jobsApplied >= 10 ? '2px solid #10B981' : '2px solid #E5E7EB', textAlign: 'center' }}>
+                            <div style={{ fontSize: '32px', marginBottom: '12px' }}>{progress.jobsApplied >= 10 ? '🏆' : '🔒'}</div>
+                            <div style={{ fontWeight: '600', marginBottom: '4px' }}>Job Hunter</div>
+                            <div style={{ fontSize: '14px', color: '#6B7280' }}>Apply to 10 jobs</div>
+                        </div>
+                        <div className="card" style={{ background: progress.jobsApplied >= 25 ? '#D1FAE5' : '#F3F4F6', border: progress.jobsApplied >= 25 ? '2px solid #10B981' : '2px solid #E5E7EB', textAlign: 'center' }}>
+                            <div style={{ fontSize: '32px', marginBottom: '12px' }}>{progress.jobsApplied >= 25 ? '🏆' : '🔒'}</div>
+                            <div style={{ fontWeight: '600', marginBottom: '4px' }}>Dedicated Seeker</div>
+                            <div style={{ fontSize: '14px', color: '#6B7280' }}>Apply to 25 jobs</div>
                         </div>
                     </div>
                 </div>
             </div>
         );
     }
+
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
     function GamesPage() {
         const cardStyle = { textAlign: 'center' };
 
@@ -1234,13 +2466,21 @@
 
     /** 🌬️ Breathing: 4s inhale, 4s hold, 6s exhale (adjustable) **/
     function BreathingGame() {
+<<<<<<< HEAD
         const canvasRef = React.useRef(null);
+=======
+        const canvasRef = useRef(null);
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 
         // timings in seconds (tweak here to slow/fast)
         const INHALE = 4, HOLD = 4, EXHALE = 6;
         const TOTAL = INHALE + HOLD + EXHALE;
 
+<<<<<<< HEAD
         React.useEffect(() => {
+=======
+        useEffect(() => {
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
             const canvas = canvasRef.current;
             const ctx = canvas.getContext('2d');
             let raf, start = performance.now();
@@ -1305,11 +2545,19 @@
 
     /** 🫧 Bubble Pop: click bubbles for soft pops **/
     function BubblePop() {
+<<<<<<< HEAD
         const canvasRef = React.useRef(null);
         const scoreRef = React.useRef(0);
         const [score, setScore] = React.useState(0);
 
         React.useEffect(() => {
+=======
+        const canvasRef = useRef(null);
+        const scoreRef = useRef(0);
+        const [score, setScore] = useState(0);
+
+        useEffect(() => {
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
             const canvas = canvasRef.current;
             const ctx = canvas.getContext('2d');
             let raf;
@@ -1399,12 +2647,22 @@
             </div>
         );
     }
+<<<<<<< HEAD
     function LotusPond() {
         const canvasRef = React.useRef(null);
         const ripples = React.useRef([]);
         const flowers = React.useRef([]);
 
         React.useEffect(() => {
+=======
+    
+    function LotusPond() {
+        const canvasRef = useRef(null);
+        const ripples = useRef([]);
+        const flowers = useRef([]);
+
+        useEffect(() => {
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
             const c = canvasRef.current, ctx = c.getContext('2d');
             const W = c.width, H = c.height;
 
@@ -1504,6 +2762,7 @@
         );
     }
 
+<<<<<<< HEAD
     /** 🏖️ Zen Doodle: smooth drawing on “sand” **/
     function ZenDoodle() {
         const canvasRef = React.useRef(null);
@@ -1511,6 +2770,15 @@
         const lastRef = React.useRef({ x: 0, y: 0 });
 
         React.useEffect(() => {
+=======
+    /** 🏖️ Zen Doodle: smooth drawing on "sand" **/
+    function ZenDoodle() {
+        const canvasRef = useRef(null);
+        const drawingRef = useRef(false);
+        const lastRef = useRef({ x: 0, y: 0 });
+
+        useEffect(() => {
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
             const c = canvasRef.current;
             const ctx = c.getContext('2d');
             const W = c.width, H = c.height;
@@ -1601,8 +2869,12 @@
         );
     }
 
+<<<<<<< HEAD
 
 ReactDOM.render(<App />, document.getElementById('root'));
+=======
+    ReactDOM.render(<App />, document.getElementById('root'));
+>>>>>>> 68d198e (Initial CalmSteps upload with AI Resume Analyzer + Optimizer)
 </script>
 </body>
 </html>
